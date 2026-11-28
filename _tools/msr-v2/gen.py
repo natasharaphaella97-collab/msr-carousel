@@ -56,7 +56,7 @@ tr.t td{{border-top:3px dashed #DDD;padding-top:22px;color:{RED};font-weight:900
 BARS='<div class=bar><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span style="margin:0 auto">{}</span></div>'
 ICOBG=['#EAF1FF','#FFF3D6','#FFE4E4','#E6F7EA']
 
-def head(n,N): return f'<div class=rings></div><div class=hd><div class=mono>M</div><div><b>Nana</b><span>@manusiaslowrespond</span></div></div><div class=cnt>0{n} <i>/ 0{N}</i></div>'
+def head(n,N): return f'<div class=rings></div><div class=hd><div class=mono>N</div><div><b>Nana</b><span>@nanapreneurs</span></div></div><div class=cnt>0{n} <i>/ 0{N}</i></div>'
 def h1(a,b,top,size=118): return f'<h1 style="top:{top}px;font-size:{size}px" data-fit><span class=l>{a}</span><span class="l r">{b}</span></h1>'
 
 def cover(p):

@@ -33,7 +33,7 @@ body.or .lead{color:#fff}
 .thumb:after{content:'✓';position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#7CE38B;color:#141414;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center}
 """
 
-def hd(n, N): return f'<div class=rings></div><div class=hd><div class=mono>M</div><div><b>Nana</b><span>@manusiaslowrespond</span></div></div><div class=cnt>0{n} <i>/ 0{N}</i></div>'
+def hd(n, N): return f'<div class=rings></div><div class=hd><div class=mono>N</div><div><b>Nana</b><span>@nanapreneurs</span></div></div><div class=cnt>0{n} <i>/ 0{N}</i></div>'
 def panel(name, body, top=820): return f'<div class=pan style="top:{top}px"><div class=ph><span><b>✳</b>{name}</span><span class=live>AKTIF</span></div><div class=pb>{body}</div></div>'
 def role(n, N, tag, a, b, lead, pan, lead_top=580, pan_top=740):
     return hd(n, N) + f'<div class=tag>{tag}</div><h2 data-fit style="font-size:108px"><span class=l>{a}</span><span class="l r">{b}</span></h2><div class=lead style="top:{lead_top}px">{lead}</div>' + pan.replace('top:820px', f'top:{pan_top}px')
