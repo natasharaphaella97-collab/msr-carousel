@@ -1521,5 +1521,1027 @@
   "cap": "Harga jangan cuma ikut feeling. Bandingin pasar, hitung margin, baru tentuin posisi. Prompt-nya di slide terakhir.\n#hargajual #umkm #tipsai #promptai #jualanonline",
   "title": "Harga kemahalan atau kemurahan?",
   "when": "2026-12-05T19:00:00"
+ },
+ "p01-hpp": {
+  "orange": false,
+  "cover": {
+   "a": "Jual laris,",
+   "b": "kok nggak untung?",
+   "ico": "🧮",
+   "t": "Gelato cup 100g",
+   "q": "Modal aslinya berapa sih?",
+   "ans": "HPP per cup kehitung rinci ✓"
+  },
+  "bukti": {
+   "me": "Gelato cup 100g. Bahan Rp6.500, cup + sendok Rp1.200, listrik & gas Rp800. Jual Rp20.000. Hitung HPP & untungnya.",
+   "ai": "<b>HPP:</b> Rp6.500 + Rp1.200 + Rp800 = <b>Rp8.500</b><br><b>Untung per cup:</b> Rp20.000 − Rp8.500 = Rp11.500<br><b>Margin:</b> 57,5%<br>Belum termasuk gaji & sewa, mau aku hitungin juga?"
+  },
+  "masalah": {
+   "a": "Omzet naik,",
+   "b": "uangnya ke mana?",
+   "items": [
+    [
+     "🧾",
+     "Cuma hitung bahan utama"
+    ],
+    [
+     "📦",
+     "Lupa kemasan & ongkos"
+    ],
+    [
+     "🤷",
+     "Harga jual pakai feeling"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Tulis semua biaya,",
+   "b": "AI yang hitung.",
+   "body": "Sebut semua yang keluar buat 1 produk: bahan, kemasan, listrik, ongkos. Minta AI <b style=\"color:#E63B2E\">hitung HPP & margin</b>, lengkap dengan rumusnya.",
+   "note": "Cek ulang angkanya pakai kalkulator."
+  },
+  "cek": [
+   "Tahu HPP tiap produkmu?",
+   "Kemasan udah ikut dihitung?"
+  ],
+  "hasil": {
+   "a": "Satu cup,",
+   "b": "kelihatan untungnya.",
+   "rows": [
+    [
+     "Bahan",
+     "Rp6.500"
+    ],
+    [
+     "Kemasan",
+     "Rp1.200"
+    ],
+    [
+     "Listrik & gas",
+     "Rp800"
+    ],
+    [
+     "Margin",
+     "57,5%"
+    ]
+   ],
+   "note": "Ulangi tiap harga bahan naik."
+  },
+  "prompt": {
+   "text": "Produkku: [nama, ukuran]. Biaya per unit: bahan [Rp], kemasan [Rp], listrik/gas [Rp], lain-lain [Rp]. Harga jual [Rp]. Hitung HPP, untung per unit, dan margin dalam persen. Tampilkan rumusnya, lalu tanya biaya apa yang mungkin belum aku masukkan.",
+   "share": "Kirim ke temen yang jualan laris tapi uangnya nggak kelihatan 🧮"
+  },
+  "cap": "Jualan laris belum tentu untung. Hitung HPP dulu, semua biaya masuk. Prompt-nya di slide terakhir.\n#hpp #umkm #tipsai #promptai #bisnis",
+  "title": "Hitung HPP biar nggak boncos",
+  "when": "2026-12-06T10:00:00"
+ },
+ "p02-kalenderdes": {
+  "orange": true,
+  "cover": {
+   "a": "Konten Desember",
+   "b": "udah ada rencana?",
+   "ico": "📅",
+   "t": "Toko nail art online",
+   "q": "Desember mau posting apa?",
+   "ans": "Kalender 31 hari + momen penting ✓"
+  },
+  "bukti": {
+   "me": "Tokoku jual gel polish & nail art. Bikin kalender konten Desember, ikutin momen 12.12, Natal, dan tahun baru.",
+   "ai": "<b>1–10 Des:</b> warna merah & gold buat Natal<br><b>11–12 Des:</b> hitung mundur 12.12<br><b>20–24 Des:</b> tutorial nail art Natal 5 menit<br><b>26–31 Des:</b> look glitter tahun baru<br>Lengkap tema tiap hari."
+  },
+  "masalah": {
+   "a": "Akhir tahun ramai,",
+   "b": "kontenmu kosong.",
+   "items": [
+    [
+     "🎄",
+     "Momen lewat, baru ingat"
+    ],
+    [
+     "😵",
+     "Ide dadakan tiap pagi"
+    ],
+    [
+     "📉",
+     "Kalah sama toko lain"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Petakan momen,",
+   "b": "baru isi kontennya.",
+   "body": "Kasih AI produkmu dan momen bulan ini. Minta <b style=\"color:#E63B2E\">kalender 31 hari</b> dengan tema per tanggal, kapan teaser, kapan promo.",
+   "note": "Simpan di catatan, centang tiap selesai."
+  },
+  "cek": [
+   "Udah tahu mau posting apa minggu depan?",
+   "Momen Natal & tahun baru udah masuk rencana?"
+  ],
+  "hasil": {
+   "a": "Satu bulan,",
+   "b": "tinggal eksekusi.",
+   "rows": [
+    [
+     "Awal bulan",
+     "tema warna"
+    ],
+    [
+     "12.12",
+     "teaser & promo"
+    ],
+    [
+     "Natal",
+     "tutorial"
+    ],
+    [
+     "Tahun baru",
+     "look glitter"
+    ]
+   ],
+   "note": "Konten momen disiapin 1 minggu sebelumnya."
+  },
+  "prompt": {
+   "text": "Aku jual [produk] untuk [target pembeli]. Buatkan kalender konten [bulan] 31 hari. Masukkan momen penting bulan itu, tandai kapan teaser dan kapan promo. Tiap tanggal: tema, format (foto/video/carousel), dan 1 kalimat ide. Tampilkan dalam tabel.",
+   "share": "Kirim ke temen yang kontennya suka bolong akhir tahun 📅"
+  },
+  "cap": "Akhir tahun banyak momen. Petakan sebulan sekaligus, nggak panik tiap pagi. Prompt-nya di slide terakhir.\n#kalenderkonten #sosmed #tipsai #promptai #jualanonline",
+  "title": "Kalender konten Desember",
+  "when": "2026-12-06T19:00:00"
+ },
+ "p03-nawar": {
+  "orange": false,
+  "cover": {
+   "a": "Pembeli nawar?",
+   "b": "Jawab yang luwes.",
+   "ico": "🤝",
+   "t": "\"Kak, kurangin dong\"",
+   "q": "Harga udah mepet.",
+   "ans": "Balasan tegas tapi ramah ✓"
+  },
+  "bukti": {
+   "me": "Pembeli minta diskon 20% buat gelato box 500ml. Harga udah mepet. Bikin balasan yang sopan, nggak kasih diskon, tapi tetap closing.",
+   "ai": "Hai kak 😊 Harganya udah harga terbaik ya, soalnya pakai susu segar & tanpa pengawet. Tapi kalau ambil <b>2 box</b>, aku kasih <b>gratis 1 cone</b>. Mau aku siapin kak?"
+  },
+  "masalah": {
+   "a": "Ditawar terus,",
+   "b": "margin habis.",
+   "items": [
+    [
+     "😓",
+     "Nggak enak nolak"
+    ],
+    [
+     "📉",
+     "Kasih diskon, untung tipis"
+    ],
+    [
+     "👻",
+     "Nolak kaku, pembeli kabur"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Ganti diskon",
+   "b": "jadi nilai tambah.",
+   "body": "Kasih AI harga, batas diskonmu, dan bonus yang murah buatmu. Minta <b style=\"color:#E63B2E\">balasan yang ramah, jelasin nilai, kasih alternatif</b>.",
+   "note": "Bonus harus yang modalnya kecil."
+  },
+  "cek": [
+   "Punya jawaban standar buat yang nawar?",
+   "Ada bonus murah yang bisa kamu tawarkan?"
+  ],
+  "hasil": {
+   "a": "Satu balasan,",
+   "b": "margin aman.",
+   "rows": [
+    [
+     "Pembuka",
+     "ramah"
+    ],
+    [
+     "Alasan",
+     "kualitas produk"
+    ],
+    [
+     "Alternatif",
+     "bonus kecil"
+    ],
+    [
+     "Diskon",
+     "nggak perlu"
+    ]
+   ],
+   "note": "Simpan jadi template di chat."
+  },
+  "prompt": {
+   "text": "Pembeli minta diskon [persen] untuk [produk] seharga [Rp]. Batas diskonku [persen/0]. Bonus yang bisa aku kasih: [bonus]. Buatkan balasan WhatsApp maks 3 kalimat: ramah, jelaskan nilai produk, tawarkan bonus sebagai ganti diskon, dan ajak closing.",
+   "share": "Kirim ke temen yang suka nggak enak kalau ditawar 🤝"
+  },
+  "cap": "Ditawar terus? Nggak harus kasih diskon. Tawarkan nilai tambah. Prompt-nya di slide terakhir.\n#closing #olshop #tipsai #promptai #jualanonline",
+  "title": "Pembeli nawar, jawab gini",
+  "when": "2026-12-07T10:00:00"
+ },
+ "p04-scriptlive": {
+  "orange": true,
+  "cover": {
+   "a": "Live jualan",
+   "b": "nggak bingung ngomong.",
+   "ico": "🎙️",
+   "t": "Live 30 menit",
+   "q": "Takut diem di depan kamera.",
+   "ans": "Rundown per 5 menit + kalimat ✓"
+  },
+  "bukti": {
+   "me": "Mau live TikTok 30 menit jual gel polish. Bikin rundown biar nggak kehabisan bahan ngomong.",
+   "ai": "<b>0–5:</b> sapa, kasih tahu promo live<br><b>5–15:</b> swatch 5 warna terlaris<br><b>15–20:</b> jawab komentar<br><b>20–25:</b> demo pakai 1 warna<br><b>25–30:</b> ulang promo, sebut stok"
+  },
+  "masalah": {
+   "a": "Udah live,",
+   "b": "malah blank.",
+   "items": [
+    [
+     "😶",
+     "Diem lama, penonton pergi"
+    ],
+    [
+     "🔁",
+     "Ngulang kalimat yang sama"
+    ],
+    [
+     "❓",
+     "Lupa sebut promo"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Bikin rundown,",
+   "b": "live jadi terarah.",
+   "body": "Kasih AI durasi, produk, dan promo. Minta <b style=\"color:#E63B2E\">rundown per 5 menit</b> plus kalimat pembuka tiap bagian dan jawaban pertanyaan umum.",
+   "note": "Print atau taruh di HP kedua."
+  },
+  "cek": [
+   "Punya rundown sebelum live?",
+   "Siap jawab 5 pertanyaan paling sering?"
+  ],
+  "hasil": {
+   "a": "30 menit,",
+   "b": "ada arahnya.",
+   "rows": [
+    [
+     "Pembuka",
+     "promo live"
+    ],
+    [
+     "Inti",
+     "swatch & demo"
+    ],
+    [
+     "Interaksi",
+     "jawab komentar"
+    ],
+    [
+     "Penutup",
+     "ulang promo"
+    ]
+   ],
+   "note": "Ulangi promo tiap ada penonton baru masuk."
+  },
+  "prompt": {
+   "text": "Aku mau live [platform] [durasi] menit jual [produk]. Promo live: [promo]. Buatkan rundown per 5 menit, kalimat pembuka tiap bagian, dan jawaban untuk 5 pertanyaan yang paling mungkin ditanya penonton. Gaya bahasa santai.",
+   "share": "Kirim ke temen yang pengen mulai live jualan 🎙️"
+  },
+  "cap": "Live jualan bisa lancar kalau ada rundown. Minta AI susun per 5 menit. Prompt-nya di slide terakhir.\n#livejualan #tiktokshop #tipsai #promptai #umkm",
+  "title": "Rundown live jualan 30 menit",
+  "when": "2026-12-07T19:00:00"
+ },
+ "p05-hargaadmin": {
+  "orange": false,
+  "cover": {
+   "a": "Harga udah",
+   "b": "potong admin?",
+   "ico": "🏷️",
+   "t": "Gel polish di marketplace",
+   "q": "Untungnya kok kurang?",
+   "ans": "Harga jual yang pas setelah potongan ✓"
+  },
+  "bukti": {
+   "me": "Modal gel polish Rp25.000, mau untung Rp15.000. Potongan marketplace misal 10%. Harga jualnya berapa?",
+   "ai": "Kalau cuma <b>Rp40.000 + 10% = Rp44.000</b>, setelah dipotong 10% kamu terima Rp39.600, untung Rp14.600.<br>Yang benar: <b>Rp40.000 ÷ 0,9 = Rp44.445</b>, dibulatkan <b>Rp44.500</b>, untung ±Rp15.050 ✓"
+  },
+  "masalah": {
+   "a": "Jual banyak,",
+   "b": "untung kepotong.",
+   "items": [
+    [
+     "🧾",
+     "Lupa hitung potongan"
+    ],
+    [
+     "➕",
+     "Asal tambah persen"
+    ],
+    [
+     "📉",
+     "Untung lebih kecil dari rencana"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Hitung mundur",
+   "b": "dari untung.",
+   "body": "Cek potongan terbaru di aplikasi marketplace-mu. Kasih AI modal, untung, dan persennya. Minta <b style=\"color:#E63B2E\">harga jual setelah potongan</b> plus rumusnya.",
+   "note": "Persen potongan bisa berubah, cek tiap bulan."
+  },
+  "cek": [
+   "Tahu persen potongan tokomu sekarang?",
+   "Harga jualmu udah dihitung dari situ?"
+  ],
+  "hasil": {
+   "a": "Selisih kecil,",
+   "b": "kali ratusan order.",
+   "rows": [
+    [
+     "Modal",
+     "Rp25.000"
+    ],
+    [
+     "Untung",
+     "Rp15.000"
+    ],
+    [
+     "Potongan",
+     "10% (contoh)"
+    ],
+    [
+     "Harga jual",
+     "Rp44.500"
+    ]
+   ],
+   "note": "Rumus: (modal + untung) ÷ (1 − potongan)."
+  },
+  "prompt": {
+   "text": "Modal produkku [Rp], untung yang aku mau [Rp], potongan marketplace [persen] (+ biaya lain [Rp] kalau ada). Hitung harga jual supaya setelah semua potongan aku tetap dapat untung itu. Tampilkan rumus dan bulatkan ke Rp500 terdekat ke atas.",
+   "share": "Kirim ke temen yang jualan di marketplace 🏷️"
+  },
+  "cap": "Tambah 10% belum tentu nutup potongan 10%. Hitung mundur dari untung. Prompt-nya di slide terakhir.\n#marketplace #hargajual #tipsai #promptai #jualanonline",
+  "title": "Harga jual setelah potongan admin",
+  "when": "2026-12-08T10:00:00"
+ },
+ "p06-kartuthanks": {
+  "orange": true,
+  "cover": {
+   "a": "Kartu kecil,",
+   "b": "pembeli balik lagi.",
+   "ico": "💌",
+   "t": "Paket nail art",
+   "q": "Isi kartu terima kasih apa?",
+   "ans": "5 versi kartu, siap print ✓"
+  },
+  "bukti": {
+   "me": "Bikin 5 versi kartu terima kasih buat paket toko nail art online. Pendek, hangat, ada ajakan kasih review.",
+   "ai": "1. \"Makasih udah pilih kami! Kukumu cantik, hari kamu juga ✨\"<br>2. \"Ditunggu foto hasilnya ya 💅\"<br>3. \"Suka? Bantu kami dengan review jujurmu 🙏\"<br>… sampai 5."
+  },
+  "masalah": {
+   "a": "Paket sampai,",
+   "b": "lalu dilupain.",
+   "items": [
+    [
+     "📦",
+     "Isinya cuma barang"
+    ],
+    [
+     "⭐",
+     "Jarang dapat review"
+    ],
+    [
+     "🔁",
+     "Pembeli nggak balik"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Satu kartu,",
+   "b": "kesan lebih hangat.",
+   "body": "Kasih AI nama toko & gaya bahasamu. Minta <b style=\"color:#E63B2E\">5 versi kartu maks 2 kalimat</b>, ada ucapan terima kasih dan ajakan review.",
+   "note": "Ganti-ganti versinya biar nggak bosen."
+  },
+  "cek": [
+   "Paketmu ada sentuhan personal?",
+   "Udah minta review dengan sopan?"
+  ],
+  "hasil": {
+   "a": "Kertas kecil,",
+   "b": "efeknya panjang.",
+   "rows": [
+    [
+     "Ukuran",
+     "kartu nama"
+    ],
+    [
+     "Isi",
+     "maks 2 kalimat"
+    ],
+    [
+     "Ajakan",
+     "kasih review"
+    ],
+    [
+     "Variasi",
+     "5 versi"
+    ]
+   ],
+   "note": "Tulis tangan nama pembeli kalau sempat."
+  },
+  "prompt": {
+   "text": "Tokoku [nama toko] jual [produk]. Buatkan 5 versi kartu terima kasih untuk dimasukkan ke paket. Maks 2 kalimat per kartu, nada [hangat/lucu], tiap kartu ada ucapan terima kasih dan ajakan memberi review jujur. Jangan janjikan hadiah.",
+   "share": "Kirim ke temen yang lagi packing orderan 💌"
+  },
+  "cap": "Kartu kecil di paket bikin pembeli ingat tokomu. AI bantu tulis 5 versi. Prompt-nya di slide terakhir.\n#packing #olshop #tipsai #promptai #umkm",
+  "title": "Kartu terima kasih di paket",
+  "when": "2026-12-08T19:00:00"
+ },
+ "p07-supplier": {
+  "orange": false,
+  "cover": {
+   "a": "Minta harga grosir",
+   "b": "ke supplier.",
+   "ico": "📨",
+   "t": "Supplier susu",
+   "q": "Gimana mintanya biar dikasih?",
+   "ans": "Pesan nego yang profesional ✓"
+  },
+  "bukti": {
+   "me": "Aku beli susu 40 liter per minggu dari supplier. Mau minta harga lebih murah. Bikin pesan nego yang sopan.",
+   "ai": "Selamat pagi Pak 🙏 Selama 6 bulan ini kami rutin ambil <b>±40 liter/minggu</b>. Rencananya kami mau <b>kontrak 3 bulan</b> ke depan. Apakah ada harga khusus untuk pembelian rutin seperti ini? Terima kasih Pak."
+  },
+  "masalah": {
+   "a": "Beli rutin,",
+   "b": "harga tetap.",
+   "items": [
+    [
+     "😬",
+     "Sungkan minta harga"
+    ],
+    [
+     "💸",
+     "Bayar harga eceran terus"
+    ],
+    [
+     "🤝",
+     "Nggak tahu cara nego"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Tunjukin nilai,",
+   "b": "baru minta harga.",
+   "body": "Kasih AI volume belanjamu & lama langganan. Minta <b style=\"color:#E63B2E\">pesan nego yang sopan</b>: sebut volume rutin, tawarkan komitmen, baru tanya harga khusus.",
+   "note": "Jangan sebut harga supplier lain kalau nggak benar."
+  },
+  "cek": [
+   "Pernah minta harga khusus ke supplier?",
+   "Tahu volume belanja bulananmu?"
+  ],
+  "hasil": {
+   "a": "Satu pesan,",
+   "b": "bisa hemat tiap bulan.",
+   "rows": [
+    [
+     "Pembuka",
+     "sopan"
+    ],
+    [
+     "Fakta",
+     "volume rutin"
+    ],
+    [
+     "Tawaran",
+     "komitmen beli"
+    ],
+    [
+     "Minta",
+     "harga khusus"
+    ]
+   ],
+   "note": "Kirim di jam kerja, jangan malam."
+  },
+  "prompt": {
+   "text": "Aku beli [bahan] dari supplier [jumlah] per [minggu/bulan], sudah [lama] langganan. Aku bisa tawarkan [komitmen, misal kontrak 3 bulan / bayar tepat waktu]. Buatkan pesan WhatsApp sopan dan profesional maks 4 kalimat untuk minta harga khusus. Jangan mengancam pindah supplier.",
+   "share": "Kirim ke temen yang belanja bahan rutin 📨"
+  },
+  "cap": "Belanja rutin? Kamu punya posisi buat nego. AI bantu tulis pesannya. Prompt-nya di slide terakhir.\n#supplier #umkm #tipsai #promptai #bisnis",
+  "title": "Nego harga grosir ke supplier",
+  "when": "2026-12-09T10:00:00"
+ },
+ "p08-survei": {
+  "orange": true,
+  "cover": {
+   "a": "Tanya pembeli,",
+   "b": "jangan nebak.",
+   "ico": "📝",
+   "t": "Toko gelato",
+   "q": "Pembeli maunya rasa apa?",
+   "ans": "5 pertanyaan survei, siap kirim ✓"
+  },
+  "bukti": {
+   "me": "Mau tanya pelanggan gelato soal rasa baru & ukuran. Bikin 5 pertanyaan survei singkat buat Google Form.",
+   "ai": "1. Rasa apa yang paling sering kamu beli?<br>2. Rasa baru mana yang mau kamu coba? (pilih 1)<br>3. Ukuran favorit: cup / 500ml / 1L?<br>4. Berapa kali beli dalam sebulan?<br>5. Satu hal yang mau kamu ubah dari kami?"
+  },
+  "masalah": {
+   "a": "Mau bikin produk baru,",
+   "b": "modal nebak.",
+   "items": [
+    [
+     "🎲",
+     "Rasa baru pakai feeling"
+    ],
+    [
+     "📦",
+     "Stok nggak laku"
+    ],
+    [
+     "🤐",
+     "Pembeli nggak pernah ditanya"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "5 pertanyaan,",
+   "b": "jawabannya jelas.",
+   "body": "Kasih AI apa yang mau kamu putuskan. Minta <b style=\"color:#E63B2E\">5 pertanyaan pilihan ganda</b> yang bisa dijawab di bawah 1 menit.",
+   "note": "Kirim lewat WA ke pelanggan setia dulu."
+  },
+  "cek": [
+   "Pernah tanya langsung maunya pelanggan?",
+   "Survei kamu bisa diisi 1 menit?"
+  ],
+  "hasil": {
+   "a": "1 menit isi,",
+   "b": "keputusan lebih yakin.",
+   "rows": [
+    [
+     "Jumlah",
+     "5 pertanyaan"
+    ],
+    [
+     "Format",
+     "pilihan ganda"
+    ],
+    [
+     "Durasi",
+     "<1 menit"
+    ],
+    [
+     "Kirim ke",
+     "pelanggan setia"
+    ]
+   ],
+   "note": "Setelah terkumpul, minta AI rangkum hasilnya."
+  },
+  "prompt": {
+   "text": "Aku mau memutuskan [keputusan, misal rasa baru / ukuran]. Pelangganku: [siapa]. Buatkan 5 pertanyaan survei untuk Google Form, kebanyakan pilihan ganda, bisa diisi di bawah 1 menit, dan 1 pertanyaan terbuka di akhir. Tambahkan kalimat pengantar 2 kalimat untuk dikirim lewat WhatsApp.",
+   "share": "Kirim ke temen yang mau launching produk baru 📝"
+  },
+  "cap": "Mau produk baru? Tanya pembeli dulu, jangan nebak. AI bantu bikin surveinya. Prompt-nya di slide terakhir.\n#risetpasar #umkm #tipsai #promptai #bisnis",
+  "title": "Survei pelanggan 5 pertanyaan",
+  "when": "2026-12-09T19:00:00"
+ },
+ "p09-fotonota": {
+  "orange": false,
+  "cover": {
+   "a": "Nota tulisan tangan",
+   "b": "jadi tabel.",
+   "ico": "🧾",
+   "t": "Nota belanja bahan",
+   "q": "Males ngetik ulang.",
+   "ans": "Foto nota, langsung jadi tabel ✓"
+  },
+  "bukti": {
+   "me": "[upload foto nota belanja] Ubah jadi tabel: tanggal, barang, jumlah, harga satuan, total. Tandai tulisan yang kurang jelas.",
+   "ai": "<b>Tabel siap:</b> 8 baris, total Rp1.245.000<br>Baris 5 (<b>gula</b>): angkanya kurang jelas, <b>3 atau 8 kg?</b> Tolong cek ya.<br>Mau aku jadikan format buat copas ke Excel?"
+  },
+  "masalah": {
+   "a": "Nota numpuk,",
+   "b": "catatan belum masuk.",
+   "items": [
+    [
+     "📚",
+     "Kertas nota hilang"
+    ],
+    [
+     "⌨️",
+     "Ngetik ulang lama"
+    ],
+    [
+     "❓",
+     "Akhir bulan bingung keluar berapa"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Foto dulu,",
+   "b": "AI yang ketik.",
+   "body": "Pakai AI yang bisa baca gambar. Foto nota yang terang dan lurus. Minta <b style=\"color:#E63B2E\">jadikan tabel & tandai yang nggak jelas</b>.",
+   "note": "Wajib cek ulang angka, AI bisa salah baca."
+  },
+  "cek": [
+   "Nota belanja minggu ini udah dicatat?",
+   "Fotonya terang dan lurus?"
+  ],
+  "hasil": {
+   "a": "Satu foto,",
+   "b": "langsung jadi data.",
+   "rows": [
+    [
+     "Input",
+     "foto nota"
+    ],
+    [
+     "Output",
+     "tabel rapi"
+    ],
+    [
+     "Yang dicek",
+     "angka buram"
+    ],
+    [
+     "Simpan di",
+     "spreadsheet"
+    ]
+   ],
+   "note": "Foto nota di hari yang sama biar nggak hilang."
+  },
+  "prompt": {
+   "text": "Ini foto nota belanja [toko/supplier]. Ubah jadi tabel dengan kolom: tanggal, nama barang, jumlah, satuan, harga satuan, total. Jumlahkan totalnya. Tandai baris yang tulisannya tidak jelas dan jangan menebak angkanya. Format siap copy ke spreadsheet.",
+   "share": "Kirim ke temen yang notanya numpuk di laci 🧾"
+  },
+  "cap": "Nota tulisan tangan? Foto, minta AI jadikan tabel. Tetap cek angkanya. Prompt-nya di slide terakhir.\n#pembukuan #umkm #tipsai #promptai #bisnis",
+  "title": "Foto nota jadi tabel",
+  "when": "2026-12-10T10:00:00"
+ },
+ "p10-targetharian": {
+  "orange": true,
+  "cover": {
+   "a": "Target sebulan",
+   "b": "dipecah harian.",
+   "ico": "🎯",
+   "t": "Target Rp30 juta",
+   "q": "Kok kerasa jauh banget?",
+   "ans": "Target harian & jumlah order jelas ✓"
+  },
+  "bukti": {
+   "me": "Target omzet Desember Rp30 juta, harga rata-rata order Rp25.000. Pecah jadi target harian.",
+   "ai": "<b>Per hari:</b> Rp30 juta ÷ 30 = <b>Rp1 juta</b><br><b>Order per hari:</b> Rp1 juta ÷ Rp25.000 = <b>40 order</b><br>Kalau sekarang rata-rata 30 order, kurang 10. Mau aku kasih 3 ide nambah 10 order/hari?"
+  },
+  "masalah": {
+   "a": "Target gede,",
+   "b": "nggak tahu mulai dari mana.",
+   "items": [
+    [
+     "🏔️",
+     "Angkanya kerasa jauh"
+    ],
+    [
+     "📆",
+     "Baru sadar di akhir bulan"
+    ],
+    [
+     "🤷",
+     "Nggak tahu kurang berapa"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Pecah jadi kecil,",
+   "b": "pantau tiap hari.",
+   "body": "Kasih AI target, hari kerja, dan rata-rata nilai order. Minta <b style=\"color:#E63B2E\">target harian + jumlah order</b>, lalu ide buat nutup selisihnya.",
+   "note": "Catat order tiap malam, bandingkan."
+  },
+  "cek": [
+   "Tahu butuh berapa order per hari?",
+   "Kamu cek pencapaian tiap hari?"
+  ],
+  "hasil": {
+   "a": "Rp30 juta,",
+   "b": "jadi 40 order sehari.",
+   "rows": [
+    [
+     "Target bulan",
+     "Rp30 juta"
+    ],
+    [
+     "Per hari",
+     "Rp1 juta"
+    ],
+    [
+     "Rata-rata order",
+     "Rp25.000"
+    ],
+    [
+     "Order/hari",
+     "40"
+    ]
+   ],
+   "note": "Hari ramai bisa nutup hari sepi."
+  },
+  "prompt": {
+   "text": "Target omzetku bulan [bulan] [Rp], jumlah hari jualan [hari], rata-rata nilai per order [Rp], rata-rata order sekarang [jumlah]/hari. Hitung target omzet dan jumlah order per hari, selisihnya dengan kondisi sekarang, lalu kasih 3 ide realistis untuk menutup selisih itu.",
+   "share": "Kirim ke temen yang lagi kejar target akhir tahun 🎯"
+  },
+  "cap": "Target bulanan kerasa jauh? Pecah jadi order per hari. Prompt-nya di slide terakhir.\n#targetpenjualan #umkm #tipsai #promptai #bisnis",
+  "title": "Target sebulan jadi harian",
+  "when": "2026-12-10T19:00:00"
+ },
+ "p11-shift": {
+  "orange": false,
+  "cover": {
+   "a": "Jadwal shift",
+   "b": "nggak bikin ribut.",
+   "ico": "🗓️",
+   "t": "Toko gelato, 5 karyawan",
+   "q": "Ada yang minta libur.",
+   "ans": "Jadwal seminggu adil & rapi ✓"
+  },
+  "bukti": {
+   "me": "Toko buka 10.00–22.00 tiap hari. 5 karyawan, tiap shift 2 orang, tiap orang libur 1 hari/minggu. Rina nggak bisa Sabtu. Bikin jadwal.",
+   "ai": "<b>Shift pagi</b> 10.00–16.00 & <b>shift sore</b> 16.00–22.00<br>Libur: Rina Sabtu, Dika Senin, Sari Rabu, Bayu Jumat, Tono Kamis.<br>Tiap shift selalu 2 orang ✓ Minggu & Selasa ada 1 cadangan.<br>Mau aku hitung total jam kerja tiap orang?"
+  },
+  "masalah": {
+   "a": "Tiap minggu,",
+   "b": "jadwal bikin pusing.",
+   "items": [
+    [
+     "🧩",
+     "Susun manual, ada yang bolong"
+    ],
+    [
+     "😠",
+     "Ada yang merasa nggak adil"
+    ],
+    [
+     "📱",
+     "Izin dadakan bikin kacau"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Tulis aturannya,",
+   "b": "AI yang susun.",
+   "body": "Kasih AI jam buka, jumlah orang per shift, jatah libur, dan permintaan khusus. Minta <b style=\"color:#E63B2E\">jadwal seminggu dalam tabel</b> dan cek tiap shift terisi.",
+   "note": "Cek ulang, lalu kirim ke grup karyawan."
+  },
+  "cek": [
+   "Jadwalmu dibagikan sebelum minggu mulai?",
+   "Jatah libur tiap orang adil?"
+  ],
+  "hasil": {
+   "a": "Aturan jelas,",
+   "b": "jadwal adil.",
+   "rows": [
+    [
+     "Jam buka",
+     "10.00–22.00"
+    ],
+    [
+     "Per shift",
+     "2 orang"
+    ],
+    [
+     "Libur",
+     "1 hari/orang"
+    ],
+    [
+     "Permintaan",
+     "ikut dimasukkan"
+    ]
+   ],
+   "note": "Bikin jadwal tiap Jumat untuk minggu depan."
+  },
+  "prompt": {
+   "text": "Tokoku buka [jam] setiap [hari]. Karyawan: [nama]. Tiap shift butuh [jumlah] orang, tiap orang libur [jumlah] hari per minggu. Permintaan khusus: [daftar]. Buatkan jadwal shift 1 minggu dalam tabel, pastikan semua shift terisi, lalu tampilkan total jam kerja tiap orang.",
+   "share": "Kirim ke temen yang tiap minggu pusing bikin jadwal 🗓️"
+  },
+  "cap": "Jadwal shift bikin ribut? Tulis aturannya, AI yang susun. Prompt-nya di slide terakhir.\n#karyawan #umkm #tipsai #promptai #bisnis",
+  "title": "Jadwal shift karyawan pakai AI",
+  "when": "2026-12-11T10:00:00"
+ },
+ "p12-testimoni": {
+  "orange": true,
+  "cover": {
+   "a": "Chat pembeli",
+   "b": "jadi konten.",
+   "ico": "🗨️",
+   "t": "Pembeli puas di chat",
+   "q": "Sayang kalau cuma di HP.",
+   "ans": "Testimoni rapi, privasi aman ✓"
+  },
+  "bukti": {
+   "me": "[paste chat pembeli yang puas] Ubah jadi teks testimoni buat konten. Jangan sebut nama & nomor.",
+   "ai": "<b>\"Warnanya persis kayak di foto, dan awet 3 minggu!\"</b><br>– Pembeli dari Surabaya<br>Mau aku bikinin juga caption 2 kalimat buat postingnya?"
+  },
+  "masalah": {
+   "a": "Pujian ada,",
+   "b": "nggak pernah dipakai.",
+   "items": [
+    [
+     "📱",
+     "Numpuk di chat"
+    ],
+    [
+     "🙈",
+     "Malu pamer"
+    ],
+    [
+     "🔒",
+     "Takut privasi pembeli bocor"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Ambil intinya,",
+   "b": "lindungi privasinya.",
+   "body": "Copy chat pembeli. Minta AI <b style=\"color:#E63B2E\">jadikan 1 kalimat testimoni</b> tanpa nama, nomor, atau alamat. Jangan ubah maknanya.",
+   "note": "Lebih aman, minta izin pembeli dulu."
+  },
+  "cek": [
+   "Punya chat pujian yang belum dipakai?",
+   "Nama & nomor pembeli udah disembunyikan?"
+  ],
+  "hasil": {
+   "a": "Satu chat,",
+   "b": "jadi bukti sosial.",
+   "rows": [
+    [
+     "Ambil",
+     "kalimat inti"
+    ],
+    [
+     "Hapus",
+     "nama & nomor"
+    ],
+    [
+     "Tambah",
+     "kota saja"
+    ],
+    [
+     "Pakai di",
+     "feed & listing"
+    ]
+   ],
+   "note": "Jangan bikin testimoni palsu."
+  },
+  "prompt": {
+   "text": "Ini chat dari pembeliku: [paste chat]. Ambil intinya jadi 1–2 kalimat testimoni dengan kata-kata pembeli sendiri, jangan menambah klaim. Hapus nama, nomor, dan alamat; cukup tulis kotanya. Lalu buatkan caption 2 kalimat untuk posting testimoni ini.",
+   "share": "Kirim ke temen yang chat pujiannya numpuk 🗨️"
+  },
+  "cap": "Chat pujian pembeli itu bukti sosial. Rapihin pakai AI, privasi tetap aman. Prompt-nya di slide terakhir.\n#testimoni #olshop #tipsai #promptai #jualanonline",
+  "title": "Chat pembeli jadi testimoni",
+  "when": "2026-12-11T19:00:00"
+ },
+ "p13-produkbaru": {
+  "orange": false,
+  "cover": {
+   "a": "Ide produk baru",
+   "b": "dari chat pembeli.",
+   "ico": "💡",
+   "t": "Toko nail art online",
+   "q": "Pembeli sering nanya apa?",
+   "ans": "3 ide produk dari pertanyaan nyata ✓"
+  },
+  "bukti": {
+   "me": "[paste 40 pertanyaan pembeli sebulan] Kelompokkan pertanyaan yang sering muncul. Ada ide produk baru dari situ?",
+   "ai": "<b>Paling sering:</b> \"Ada yang buat kuku pendek?\" (12×)<br><b>Kedua:</b> \"Bisa dipakai tanpa lampu UV?\" (9×)<br><b>Ide:</b> paket nail art kuku pendek, kutek biasa warna serupa, kartu panduan ukuran."
+  },
+  "masalah": {
+   "a": "Pembeli udah ngasih tahu,",
+   "b": "kita nggak sadar.",
+   "items": [
+    [
+     "💬",
+     "Pertanyaan sama terus"
+    ],
+    [
+     "🤔",
+     "Ide produk dari feeling"
+    ],
+    [
+     "📉",
+     "Produk baru nggak laku"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Pertanyaan pembeli,",
+   "b": "jadi daftar ide.",
+   "body": "Kumpulkan pertanyaan pembeli sebulan. Minta AI <b style=\"color:#E63B2E\">kelompokkan & hitung yang sering muncul</b>, lalu kasih ide produk dari situ.",
+   "note": "Tes kecil dulu sebelum produksi banyak."
+  },
+  "cek": [
+   "Kamu catat pertanyaan yang sering muncul?",
+   "Produk barumu jawab kebutuhan nyata?"
+  ],
+  "hasil": {
+   "a": "Dari 40 chat,",
+   "b": "ketemu 3 ide.",
+   "rows": [
+    [
+     "Kuku pendek",
+     "12×"
+    ],
+    [
+     "Tanpa lampu UV",
+     "9×"
+    ],
+    [
+     "Panduan ukuran",
+     "6×"
+    ],
+    [
+     "Langkah",
+     "tes kecil dulu"
+    ]
+   ],
+   "note": "Ide yang paling sering ditanya, coba duluan."
+  },
+  "prompt": {
+   "text": "Ini pertanyaan dari pembeliku selama sebulan: [paste]. Kelompokkan berdasarkan tema dan hitung berapa kali muncul, urutkan dari yang terbanyak. Lalu beri 3 ide produk atau layanan baru yang menjawab pertanyaan itu, plus cara tes kecil untuk masing-masing.",
+   "share": "Kirim ke temen yang lagi cari ide produk baru 💡"
+  },
+  "cap": "Ide produk baru sering ada di chat pembeli. Kasih ke AI, kelompokkan. Prompt-nya di slide terakhir.\n#ideproduk #umkm #tipsai #promptai #bisnis",
+  "title": "Ide produk dari chat pembeli",
+  "when": "2026-12-12T10:00:00"
+ },
+ "p14-listinginggris": {
+  "orange": true,
+  "cover": {
+   "a": "Listing Inggris",
+   "b": "buat pembeli luar.",
+   "ico": "🌏",
+   "t": "Gel polish lokal",
+   "q": "Mau jual ke luar negeri.",
+   "ans": "Judul & deskripsi English natural ✓"
+  },
+  "bukti": {
+   "me": "Ubah deskripsi gel polish ini ke bahasa Inggris yang natural buat marketplace luar: \"Gel polish nude 10ml, tahan 3 minggu, perlu lampu UV/LED.\"",
+   "ai": "<b>Title:</b> Nude Gel Polish 10ml – Lasts up to 3 Weeks (UV/LED)<br><b>About:</b> A soft nude shade for everyday wear. Long-lasting finish, cures under a UV or LED lamp.<br>Mau aku tambahin FAQ in English?"
+  },
+  "masalah": {
+   "a": "Mau go global,",
+   "b": "bahasanya kaku.",
+   "items": [
+    [
+     "🔤",
+     "Pakai terjemahan kata per kata"
+    ],
+    [
+     "😕",
+     "Kalimatnya aneh dibaca"
+    ],
+    [
+     "❓",
+     "Pembeli luar ragu"
+    ]
+   ]
+  },
+  "trik": {
+   "a": "Bukan cuma terjemahin,",
+   "b": "tulis ulang.",
+   "body": "Kasih AI deskripsi aslimu dan negara tujuan. Minta <b style=\"color:#E63B2E\">tulis ulang dalam bahasa Inggris yang natural</b>, bukan terjemahan kata per kata.",
+   "note": "Klaim tetap harus sama dengan aslinya."
+  },
+  "cek": [
+   "Listing kamu ada versi bahasa Inggris?",
+   "Kalimatnya kedengaran natural?"
+  ],
+  "hasil": {
+   "a": "Satu produk,",
+   "b": "pasar lebih luas.",
+   "rows": [
+    [
+     "Judul",
+     "kata kunci English"
+    ],
+    [
+     "Deskripsi",
+     "natural"
+    ],
+    [
+     "FAQ",
+     "3 pertanyaan"
+    ],
+    [
+     "Klaim",
+     "sama dengan asli"
+    ]
+   ],
+   "note": "Cek aturan kirim ke negara tujuan dulu."
+  },
+  "prompt": {
+   "text": "Ini deskripsi produkku dalam bahasa Indonesia: [paste]. Tulis ulang dalam bahasa Inggris yang natural untuk pembeli di [negara/marketplace]: judul maks 80 karakter dengan kata kunci, deskripsi 3 kalimat, dan 3 FAQ. Jangan menambah klaim yang tidak ada di teks asli.",
+   "share": "Kirim ke temen yang pengen jualan ke luar negeri 🌏"
+  },
+  "cap": "Mau jual ke luar? Jangan terjemahin kata per kata. Minta AI tulis ulang yang natural. Prompt-nya di slide terakhir.\n#ekspor #marketplace #tipsai #promptai #umkm",
+  "title": "Listing bahasa Inggris buat pembeli luar",
+  "when": "2026-12-12T19:00:00"
  }
 }
