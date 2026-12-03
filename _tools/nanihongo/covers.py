@@ -1,0 +1,58 @@
+# na_nihongo cover templates. Rotate: never same type twice in a row.
+import base64, asyncio
+NAVY="#1B2340"; RED="#C8102E"; CREAM="#F6F1E7"
+CSS=f"""*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Poppins,'Noto Sans CJK JP',sans-serif;background:{CREAM};color:{NAVY}}}
+.full{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+.sh{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,35,64,.15) 0%,rgba(27,35,64,.35) 40%,rgba(27,35,64,.88) 100%)}}
+.hand{{position:absolute;left:70px;top:70px;font-weight:700;font-size:30px;letter-spacing:2px}}
+"""
+def _img(p):
+    return "data:image/jpeg;base64,"+base64.b64encode(open(p,"rb").read()).decode()
+
+def editorial(kicker, word, sub, foot):
+    """A. Cream editorial: small kicker, giant red word, rules. Roundups / 'minggu ini'."""
+    return f"""<body style='background:#fff'><div style='position:absolute;left:70px;right:70px;top:430px;text-align:center'>
+<div style='font-weight:800;font-size:48px;letter-spacing:3px'>{kicker}</div>
+<div style='font-weight:900;font-size:180px;line-height:1;color:{RED};letter-spacing:-4px;margin-top:20px'>{word}</div>
+<div style='font-weight:700;font-size:52px;color:{RED};margin-top:16px'>{sub}</div>
+<div style='border-top:5px solid {NAVY};margin-top:44px;padding-top:26px;font-weight:600;font-size:40px'>{foot}</div></div></body>"""
+
+def sticker(photo, lines, sub=None):
+    """B. Photo + white sticker boxes. lines = list of str; wrap red words in <r>..</r>."""
+    ls="".join(f"<div style='display:inline-block;background:#fff;border-radius:18px;padding:10px 26px;margin:6px 0;font-weight:800;font-size:62px;line-height:1.15;color:{NAVY}'>{l.replace('<r>',f'<span style=color:{RED}>').replace('</r>','</span>')}</div><br>" for l in lines)
+    s=f"<div style='display:inline-block;background:{RED};color:#fff;border-radius:14px;padding:8px 22px;margin-top:14px;font-weight:700;font-size:36px'>{sub}</div>" if sub else ""
+    return f"<body><img class=full src='{_img(photo)}'><div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>{ls}{s}</div></body>"
+
+def stack(photo, top, pill, bottom, tag=None):
+    """C. Photo + giant white stacked text + red pill keyword. Tier list / must-know."""
+    t=f"<div style='display:inline-block;background:#FFD23F;color:{NAVY};font-weight:800;font-size:34px;padding:6px 18px;border-radius:8px;margin-top:18px'>{tag}</div>" if tag else ""
+    W="font-weight:900;font-size:112px;line-height:.98;color:#fff;letter-spacing:-3px;text-transform:uppercase"
+    return f"""<body><img class=full src='{_img(photo)}'><div class=sh></div><div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>
+<div style='{W}'>{top}</div>
+<div style='display:inline-block;background:#fff;border-radius:24px;padding:4px 30px;margin:12px 0'><span style='{W};color:{RED}'>{pill}</span></div>
+<div style='{W}'>{bottom}</div>{t}</div></body>"""
+
+def hinomaru(tag, head, sub):
+    """D. Navy + red circle (current house style). Cheat sheet."""
+    return f"""<body style='background:{NAVY};color:{CREAM}'><div style='position:absolute;width:560px;height:560px;border-radius:50%;background:{RED};right:-160px;top:-140px'></div>
+<div style='position:absolute;left:70px;right:70px;top:420px;text-align:center'><span style='background:{RED};color:#fff;font-weight:800;font-size:32px;padding:8px 18px;border-radius:8px'>{tag}</span>
+<div style='font-weight:900;font-size:92px;line-height:1.05;margin-top:36px'>{head}</div><div style='font-size:40px;color:#cfd5e6;margin-top:28px'>{sub}</div></div></body>"""
+
+def kanji(k, romaji, arti, hook, photo=None):
+    """E. Giant kanji on cream. Vocab / 1 kata per post."""
+    bg=f"<img class=full src='{_img(photo)}' style='opacity:.22;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.1)'>" if photo else ""
+    return f"""<body style='background:{RED};color:#fff'>{bg}<div style='position:absolute;left:0;right:0;top:220px;text-align:center'>
+<div style='font-family:"Noto Sans CJK JP";font-weight:900;font-size:300px;line-height:1;color:#fff'>{k}</div>
+<div style='font-weight:700;font-size:48px;margin-top:30px;letter-spacing:2px'>{romaji}</div>
+<div style='font-weight:900;font-size:76px;margin-top:10px'>{arti}</div>
+<div style='display:inline-block;margin-top:40px;background:{NAVY};color:#fff;font-weight:700;font-size:38px;padding:14px 30px;border-radius:14px'>{hook}</div></div></body>"""
+
+async def render(slides, out):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1350})
+        for path, body in zip(out, slides):
+            await pg.set_content(f"<html><head><meta charset='utf-8'><style>{CSS}</style></head>{body}</html>")
+            await pg.wait_for_timeout(200); await pg.screenshot(path=path)
+        await b.close()
