@@ -49,6 +49,7 @@
    "toko besi",
    "toko bangunan terdekat",
    "besi hollow",
+   "pipa kotak",
    "besi siku",
    "besi unp",
    "besi cnp",
@@ -113,6 +114,7 @@
    "toko besi",
    "toko bangunan terdekat",
    "besi hollow",
+   "pipa kotak",
    "besi siku",
    "besi unp",
    "besi cnp",
@@ -181,10 +183,7 @@
    "mccb schneider",
    "kontaktor",
    "kontaktor schneider",
-   "overload relay",
-   "mpcb",
-   "box panel",
-   "pilot lamp"
+   "overload schneider"
   ]
  },
  "NL": {
