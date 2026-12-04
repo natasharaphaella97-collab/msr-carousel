@@ -1,0 +1,192 @@
+{
+ "toko besi sidoarjo": {
+  "Taman (toko)": 3,
+  "Waru": 3,
+  "Gedangan": 3,
+  "Wiyung": 3,
+  "Driyorejo": 6,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "toko besi terdekat": {
+  "Taman (toko)": 5,
+  "Waru": 8,
+  "Gedangan": 17,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "toko besi": {
+  "Taman (toko)": 3,
+  "Waru": 4,
+  "Gedangan": 14,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "toko bangunan terdekat": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "besi hollow": {
+  "Taman (toko)": 5,
+  "Waru": 9,
+  "Gedangan": 11,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "besi siku": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "siku lubang": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "besi unp": {
+  "Taman (toko)": 1,
+  "Waru": 3,
+  "Gedangan": 3,
+  "Wiyung": 6,
+  "Driyorejo": 9,
+  "Sidoarjo Kota": 9,
+  "Krian": 10,
+  "Candi": 10
+ },
+ "besi cnp": {
+  "Taman (toko)": 7,
+  "Waru": 9,
+  "Gedangan": 9,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "besi wf": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "h beam": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "pipa besi": {
+  "Taman (toko)": 3,
+  "Waru": 3,
+  "Gedangan": 14,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "pipa galvanis": {
+  "Taman (toko)": 7,
+  "Waru": 6,
+  "Gedangan": 19,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "besi beton": {
+  "Taman (toko)": 8,
+  "Waru": 7,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "wiremesh": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "plat besi": {
+  "Taman (toko)": 5,
+  "Waru": 6,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "plat bordes": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": "ERR",
+  "Candi": null
+ },
+ "kawat seling": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ },
+ "expanded metal": {
+  "Taman (toko)": null,
+  "Waru": null,
+  "Gedangan": null,
+  "Wiyung": null,
+  "Driyorejo": null,
+  "Sidoarjo Kota": null,
+  "Krian": null,
+  "Candi": null
+ }
+}

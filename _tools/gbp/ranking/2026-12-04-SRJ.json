@@ -1,0 +1,192 @@
+{
+ "toko besi surabaya": {
+  "Rungkut (toko)": 7,
+  "Tenggilis": 5,
+  "Gunung Anyar": 3,
+  "Wonokromo": 1,
+  "Waru": 2,
+  "Surabaya Pusat": 11,
+  "Kenjeran": 18,
+  "Surabaya Barat": null
+ },
+ "toko besi terdekat": {
+  "Rungkut (toko)": 16,
+  "Tenggilis": 16,
+  "Gunung Anyar": 4,
+  "Wonokromo": 1,
+  "Waru": 1,
+  "Surabaya Pusat": null,
+  "Kenjeran": 6,
+  "Surabaya Barat": null
+ },
+ "toko besi": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": 1,
+  "Wonokromo": 17,
+  "Waru": 2,
+  "Surabaya Pusat": null,
+  "Kenjeran": 19,
+  "Surabaya Barat": null
+ },
+ "toko bangunan terdekat": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "besi hollow": {
+  "Rungkut (toko)": 15,
+  "Tenggilis": 15,
+  "Gunung Anyar": 1,
+  "Wonokromo": 9,
+  "Waru": 7,
+  "Surabaya Pusat": 18,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "besi siku": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "siku lubang": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "besi unp": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "besi cnp": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "besi wf": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "h beam": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "pipa besi": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": 12,
+  "Wonokromo": null,
+  "Waru": 12,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "pipa galvanis": {
+  "Rungkut (toko)": 15,
+  "Tenggilis": 16,
+  "Gunung Anyar": 4,
+  "Wonokromo": null,
+  "Waru": 7,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "besi beton": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": 16,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": 20,
+  "Surabaya Barat": null
+ },
+ "wiremesh": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "plat besi": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": 7,
+  "Wonokromo": null,
+  "Waru": 18,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "plat bordes": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "kawat seling": {
+  "Rungkut (toko)": 3,
+  "Tenggilis": 3,
+  "Gunung Anyar": 1,
+  "Wonokromo": 1,
+  "Waru": 1,
+  "Surabaya Pusat": 1,
+  "Kenjeran": 1,
+  "Surabaya Barat": 1
+ },
+ "expanded metal": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": "ERR",
+  "Kenjeran": "ERR",
+  "Surabaya Barat": "ERR"
+ }
+}

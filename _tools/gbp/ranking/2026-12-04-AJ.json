@@ -1,0 +1,132 @@
+{
+ "toko listrik terdekat": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "toko listrik surabaya": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "toko listrik terlengkap": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "mcb": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "mcb schneider": {
+  "Rungkut (toko)": "ERR",
+  "Tenggilis": "ERR",
+  "Gunung Anyar": "ERR",
+  "Wonokromo": "ERR",
+  "Waru": "ERR",
+  "Surabaya Pusat": "ERR",
+  "Kenjeran": "ERR",
+  "Surabaya Barat": "ERR"
+ },
+ "mccb": {
+  "Rungkut (toko)": "ERR",
+  "Tenggilis": "ERR",
+  "Gunung Anyar": "ERR",
+  "Wonokromo": "ERR",
+  "Waru": "ERR",
+  "Surabaya Pusat": "ERR",
+  "Kenjeran": "ERR",
+  "Surabaya Barat": "ERR"
+ },
+ "mccb schneider": {
+  "Rungkut (toko)": "ERR",
+  "Tenggilis": "ERR",
+  "Gunung Anyar": "ERR",
+  "Wonokromo": "ERR",
+  "Waru": "ERR",
+  "Surabaya Pusat": "ERR",
+  "Kenjeran": "ERR",
+  "Surabaya Barat": "ERR"
+ },
+ "kontaktor": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": "ERR"
+ },
+ "kontaktor schneider": {
+  "Rungkut (toko)": "ERR",
+  "Tenggilis": "ERR",
+  "Gunung Anyar": "ERR",
+  "Wonokromo": "ERR",
+  "Waru": "ERR",
+  "Surabaya Pusat": "ERR",
+  "Kenjeran": "ERR",
+  "Surabaya Barat": "ERR"
+ },
+ "overload relay": {
+  "Rungkut (toko)": "ERR",
+  "Tenggilis": "ERR",
+  "Gunung Anyar": "ERR",
+  "Wonokromo": "ERR",
+  "Waru": "ERR",
+  "Surabaya Pusat": "ERR",
+  "Kenjeran": "ERR",
+  "Surabaya Barat": "ERR"
+ },
+ "mpcb": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": "ERR",
+  "Surabaya Pusat": null,
+  "Kenjeran": "ERR",
+  "Surabaya Barat": null
+ },
+ "box panel": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ },
+ "pilot lamp": {
+  "Rungkut (toko)": null,
+  "Tenggilis": null,
+  "Gunung Anyar": null,
+  "Wonokromo": null,
+  "Waru": null,
+  "Surabaya Pusat": null,
+  "Kenjeran": null,
+  "Surabaya Barat": null
+ }
+}
