@@ -1,0 +1,9 @@
+# GBP Toko Besi Sumber Rejeki Jaya (SRJ) — autopilot
+- Metricool blogId 8063648 (brand "Toko Besi Sumber Rejeki Jaya"), network gmb, timezone Asia/Bangkok.
+- Tiap hari: publication 10:00 WIB (teks dari queue.json) + photo 10:05 WIB (gambar sama, teks kosong).
+- Gambar: srj-gbp/2026-12/<file>. URL raw: https://raw.githubusercontent.com/natasharaphaella97-collab/msr-carousel/main/srj-gbp/2026-12/<file>
+- queue.json: urutan post. Item dengan "scheduled" sudah dijadwalkan. Refill = ambil item berikutnya tanpa "scheduled".
+- CTA berselang: "Tanya ukuran dan harga lewat tombol Telepon di profil ini, atau mampir langsung ke toko." / "Klik Rute di profil ini untuk mampir ke toko, atau telepon dulu untuk cek stok."
+- Aturan teks: tanpa @handle, alamat, nomor HP, link, harga, hashtag. Jangan klaim panjang/ukuran yang belum dipastikan.
+- Watermark: _tools/brand_srj.py (logo_tile.png = ikon logo SRJ). Foto dengan watermark toko lain (mis. "BINTANG ABADI STEEL") jangan dipakai.
+- Kalau queue habis: pakai ulang item lama (tidak dipakai 21 hari terakhir) dengan teks baru.
