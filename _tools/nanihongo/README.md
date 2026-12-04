@@ -12,3 +12,4 @@ Output: 1080x1350 PNG -> JPG q92, pushed to nanihongo-<slug>/s1..sN.jpg
 - story.py       : bikin story 1080x1920 untuk SEMUA slide. Jalankan: python3 story.py <slug1> <slug2> ... Output: nanihongo-<slug>/st1.jpg..stN.jpg. Jadwalkan 1 STORY post per slide: st1 di +15 menit setelah carousel, lalu st2, st3... tiap +1 menit.
 
 - photos/: foto stok yang sudah dibayar (pakai ulang, JANGAN generate baru): p_cash.jpg (bayar cash di kasir), p_ic.jpg (tap kartu IC di gate stasiun), p_qr.jpg (HP scan QR di kasir), p_card.jpg (kartu debit di mesin). Contoh pakai: pay01_gen.py (photo(), pcover()).
+- p_pagoda.jpg: pagoda 5 tingkat Miyajima (Hiroshima), dari Nana 4 Des 2026. Resolusi kecil (554x554): oke buat cover stack/sticker/kanji, jangan dipakai di slide dalam ukuran besar.
