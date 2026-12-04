@@ -15,3 +15,9 @@ Output: 1080x1350 PNG -> JPG q92, pushed to nanihongo-<slug>/s1..sN.jpg
 - p_pagoda.jpg: pagoda 5 tingkat Miyajima (Hiroshima), dari Nana 4 Des 2026. Resolusi kecil (554x554): oke buat cover stack/sticker/kanji, jangan dipakai di slide dalam ukuran besar.
 - Foto dari Nana 4 Des 2026 (cover): p_tokyo_izakaya (gang izakaya Tokyo siang, dekat Tokyo Midtown Hibiya), p_shinjuku_night (jalan neon malam), p_togakushi_cedar_snow (jalan pohon cedar bersalju, Togakushi Nagano — musim dingin), p_kyoto_kimono_sakura (kimono + sakura Kyoto — musim semi), p_kyoto_sakura_boat (perahu kanal Fushimi + sakura), p_arashiyama_bamboo (hutan bambu Arashiyama). Cek ukuran sebelum full-bleed; yang kecil pakai buat kanji bg.
 - Foto dari Nana 4 Des 2026 (2): p_kyoto_ninenzaka_dusk (tangga Ninenzaka Kyoto senja, kecil), p_kyoto_sannenzaka_day (jalan Sannenzaka Kyoto siang, bagus full-bleed), p_shibuya_centergai (Center-gai Shibuya siang, kecil). Semua netral musim.
+
+ARAHAN NANA 4 Des 2026 soal foto cover: "bebas aturin, pokok menarik n bisa viral".
+- Pilih foto paling eye-catching yang nyambung sama topik; cover foto (sticker/stack) boleh lebih sering dari cover polos.
+- Foto besar (izakaya, sannenzaka, kimono sakura, sakura boat, bambu) untuk full-bleed; foto kecil untuk background tipis cover kanji.
+- Tetap: rotasi tipe cover, jangan foto sama 2 cover berturut-turut, sakura hanya kalau topiknya musim semi/sakura.
+- Auto-learn: catat cover foto vs polos di Cover log, ikuti yang save/share-nya lebih tinggi.
