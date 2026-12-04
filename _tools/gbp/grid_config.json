@@ -1,0 +1,10 @@
+{
+ "SRJ": {"t":"sumber rejeki","pts":[["Rungkut (toko)",-7.3133,112.7693],["Tenggilis",-7.32,112.755],["Gunung Anyar",-7.335,112.785],["Wonokromo",-7.295,112.735],["Waru",-7.348,112.726],["Surabaya Pusat",-7.2575,112.7521],["Kenjeran",-7.24,112.79],["Surabaya Barat",-7.28,112.67]],
+  "q":["toko besi surabaya","toko besi terdekat","toko besi","toko bangunan terdekat","besi hollow","besi siku","siku lubang","besi unp","besi cnp","besi wf","h beam","pipa besi","pipa galvanis","besi beton","wiremesh","plat besi","plat bordes","kawat seling","expanded metal"]},
+ "BA": {"t":"bintang abadi","pts":[["Taman (toko)",-7.356,112.6934],["Waru",-7.348,112.726],["Gedangan",-7.39,112.73],["Wiyung",-7.31,112.69],["Driyorejo",-7.36,112.62],["Sidoarjo Kota",-7.4478,112.7183],["Krian",-7.4067,112.5833],["Candi",-7.49,112.71]],
+  "q":["toko besi sidoarjo","toko besi terdekat","toko besi","toko bangunan terdekat","besi hollow","besi siku","siku lubang","besi unp","besi cnp","besi wf","h beam","pipa besi","pipa galvanis","besi beton","wiremesh","plat besi","plat bordes","kawat seling","expanded metal"]},
+ "AJ": {"t":"abadi jaya 89","pts":[["Rungkut (toko)",-7.3133,112.7693],["Tenggilis",-7.32,112.755],["Gunung Anyar",-7.335,112.785],["Wonokromo",-7.295,112.735],["Waru",-7.348,112.726],["Surabaya Pusat",-7.2575,112.7521],["Kenjeran",-7.24,112.79],["Surabaya Barat",-7.28,112.67]],
+  "q":["toko listrik terdekat","toko listrik surabaya","toko listrik terlengkap","mcb","mcb schneider","mccb","mccb schneider","kontaktor","kontaktor schneider","overload relay","mpcb","box panel","pilot lamp"]},
+ "NL": {"t":"nail lab","pts":[["Wiyung (toko)",-7.3044,112.6957],["Lidah Kulon",-7.315,112.665],["Lontar",-7.277,112.688],["Darmo",-7.287,112.735],["Menganti",-7.3,112.64],["Karangpilang",-7.337,112.697],["Surabaya Pusat",-7.2575,112.7521],["Rungkut",-7.3133,112.7693]],
+  "q":["nail art terdekat","nail art surabaya barat","nail salon terdekat","nail supply surabaya","gel polish","nail art simple","nail extension","manicure pedicure"]}
+}
