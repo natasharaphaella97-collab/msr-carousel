@@ -13,3 +13,4 @@ Output: 1080x1350 PNG -> JPG q92, pushed to nanihongo-<slug>/s1..sN.jpg
 
 - photos/: foto stok yang sudah dibayar (pakai ulang, JANGAN generate baru): p_cash.jpg (bayar cash di kasir), p_ic.jpg (tap kartu IC di gate stasiun), p_qr.jpg (HP scan QR di kasir), p_card.jpg (kartu debit di mesin). Contoh pakai: pay01_gen.py (photo(), pcover()).
 - p_pagoda.jpg: pagoda 5 tingkat Miyajima (Hiroshima), dari Nana 4 Des 2026. Resolusi kecil (554x554): oke buat cover stack/sticker/kanji, jangan dipakai di slide dalam ukuran besar.
+- Foto dari Nana 4 Des 2026 (cover): p_tokyo_izakaya (gang izakaya Tokyo siang, dekat Tokyo Midtown Hibiya), p_shinjuku_night (jalan neon malam), p_togakushi_cedar_snow (jalan pohon cedar bersalju, Togakushi Nagano — musim dingin), p_kyoto_kimono_sakura (kimono + sakura Kyoto — musim semi), p_kyoto_sakura_boat (perahu kanal Fushimi + sakura), p_arashiyama_bamboo (hutan bambu Arashiyama). Cek ukuran sebelum full-bleed; yang kecil pakai buat kanji bg.
