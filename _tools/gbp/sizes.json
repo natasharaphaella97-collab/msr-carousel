@@ -1,0 +1,21 @@
+{
+ "_note": "Ukuran populer (urut dari Google autocomplete, 4 Des 2026). Nana: 'banyak, bukan cuma 4x4; besi lain juga'. Rotasi set per post supaya tiap post kena kata kunci beda.",
+ "hollow": [["4x4","2x4","4x6","2x2"],["3x3","5x10","4x8","10x10"],["1x1","1x2","2x3","3x6"],["2x6","3x5","3x4","5x5"]],
+ "siku": [["30x30","40x40","50x50","60x60"],["20x20","25x25","70x70","100x100"]],
+ "siku-lubang": [["3x3","4x4","tebal 2mm"]],
+ "unp": [["UNP 50","UNP 80","UNP 100","UNP 150"],["UNP 120","UNP 200","UNP 250"]],
+ "cnp": [["CNP 75","CNP 100","CNP 125","CNP 150"],["CNP 200"]],
+ "wf": [["WF 100","WF 150","WF 200","WF 250"],["WF 300","WF 350","WF 400"]],
+ "h-beam": [["H-Beam 100x100","150x150","200x200","300x300"]],
+ "pipa": [["1/2 inch","3/4 inch","1 inch","2 inch"],["1 1/4 inch","1 1/2 inch","3 inch","4 inch"],["2 1/2 inch","6 inch"]],
+ "beton": [["6 mm","8 mm","10 mm","12 mm"],["13 ulir","16 mm","19 mm","22 mm"]],
+ "wiremesh": [["M4","M5","M6","M8"],["M8","M10"]],
+ "plat": [["1 mm","2 mm","3 mm","5 mm"],["1,2 mm","1,5 mm","10 mm","12 mm"]],
+ "plat-galvanis": [["0,8 mm","1 mm","1,2 mm","2 mm"]],
+ "plat-bordes": [["2 mm","3 mm","4 mm","5 mm"]],
+ "seling": [["2 mm","3 mm","4 mm","6 mm"],["8 mm","10 mm","12 mm","16 mm"]],
+ "kawat-ram": [["1/4 inch","1/2 inch","3/4 inch","1 inch"]],
+ "knie": [["1/2 inch","3/4 inch","1 inch","2 inch"]],
+ "besi-as": [["10 mm","12 mm","16 mm","20 mm"]],
+ "strip": [["2 cm","3 cm","4 cm","tebal 5 mm"]]
+}
