@@ -31,7 +31,7 @@ def cover(h):
     cred = f"<div class='cred'>{spec['CREDIT']}</div>" if spec.get('CREDIT') else ''
     return (f"<div class='cover' style=\"background-image:url('{data_uri(spec['PHOTO'])}');background-position:{spec.get('POS','50% 50%')}\"></div>"
             f"<div class='hl' style='top:{top}px'>{spec['HEADLINE']}</div>{cred}"
-            + (f"<img src='{spec['COVER_LOGO']}' style='position:absolute;left:62px;top:{top-270}px;width:330px;background:rgba(255,255,255,.92);padding:16px 22px;border-radius:30px'>" if spec.get('COVER_LOGO') else ''))
+            + (f"<img src='{spec['COVER_LOGO']}' style='position:absolute;left:56px;top:46px;width:300px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))'>" if spec.get('COVER_LOGO') else ''))
 pages = [None] + spec['SLIDES']
 with sync_playwright() as pw:
     b = pw.chromium.launch()
