@@ -1,7 +1,7 @@
 import base64, os
 P='/home/claude/msr-carousel/_tools/nl/photos/'
 def uri(f): return "data:image/jpeg;base64,"+base64.b64encode(open(P+f,'rb').read()).decode()
-LOGO="data:image/png;base64,"+base64.b64encode(open(P+'usagi-logo.png','rb').read()).decode()
+LOGO="data:image/png;base64,"+base64.b64encode(open(P+'usagi-logo-nosub.png','rb').read()).decode()
 PHOTO=P+"g-stiletto.jpg"; POS="50% 50%"; TOP=0.42
 OUT="/home/claude/nl-out/katalog-usagi"
 COVER_LOGO=LOGO
