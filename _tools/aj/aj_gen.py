@@ -1,9 +1,10 @@
+import os; os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import asyncio, base64, sys
 from playwright.async_api import async_playwright
 
 H = int(sys.argv[1]) if len(sys.argv) > 1 else 1440
 logo = base64.b64encode(open('logo_circle.png','rb').read()).decode()
-cover = base64.b64encode(open('s1.png', 'rb').read()).decode()
+cover = ''
 
 Y = '#FFD200'
 N = '#0a1f4d'
