@@ -7,6 +7,14 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:P
 .sh{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,35,64,.15) 0%,rgba(27,35,64,.35) 40%,rgba(27,35,64,.88) 100%)}}
 .hand{{position:absolute;left:70px;top:70px;font-weight:700;font-size:30px;letter-spacing:2px}}
 """
+# navy brand tint (Nana 7 Des: sebagian cover foto dikasih biru biar on brand, di-mix dengan foto natural)
+TINT="<div style='position:absolute;inset:0;background:rgba(27,35,64,.66)'></div>"
+IMGT="filter:grayscale(.55) contrast(1.05)"
+# logo na nihongo (Nana 7 Des: cover foto natural dikasih logo)
+LOGO=("<div style='position:absolute;left:0;right:0;top:110px;text-align:center'>"
+ "<div style='display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:10px 26px 10px 10px;box-shadow:0 6px 24px rgba(0,0,0,.25)'>"
+ "<div style='width:66px;height:66px;border-radius:16px;background:#E8333C;color:#fff;font-family:\"Noto Sans CJK JP\";font-weight:900;font-size:46px;line-height:66px;text-align:center'>な</div>"
+ "<div style='font-weight:800;font-size:34px;color:#1B2340;letter-spacing:.5px'>na nihongo</div></div></div>")
 def _img(p):
     return "data:image/jpeg;base64,"+base64.b64encode(open(p,"rb").read()).decode()
 
@@ -18,17 +26,19 @@ def editorial(kicker, word, sub, foot):
 <div style='font-weight:700;font-size:52px;color:{RED};margin-top:16px'>{sub}</div>
 <div style='border-top:5px solid {NAVY};margin-top:44px;padding-top:26px;font-weight:600;font-size:40px'>{foot}</div></div></body>"""
 
-def sticker(photo, lines, sub=None):
+def sticker(photo, lines, sub=None, tint=False, logo=False):
     """B. Photo + white sticker boxes. lines = list of str; wrap red words in <r>..</r>."""
     ls="".join(f"<div style='display:inline-block;background:#fff;border-radius:18px;padding:10px 26px;margin:6px 0;font-weight:800;font-size:62px;line-height:1.15;color:{NAVY}'>{l.replace('<r>',f'<span style=color:{RED}>').replace('</r>','</span>')}</div><br>" for l in lines)
     s=f"<div style='display:inline-block;background:{RED};color:#fff;border-radius:14px;padding:8px 22px;margin-top:14px;font-weight:700;font-size:36px'>{sub}</div>" if sub else ""
-    return f"<body><img class=full src='{_img(photo)}'><div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>{ls}{s}</div></body>"
+    tn=(TINT if tint else '')+(LOGO if logo else '')
+    ist=IMGT if tint else ''
+    return f"<body><img class=full src='{_img(photo)}' style='{ist}'>{tn}<div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>{ls}{s}</div></body>"
 
-def stack(photo, top, pill, bottom, tag=None):
+def stack(photo, top, pill, bottom, tag=None, tint=False, logo=False):
     """C. Photo + giant white stacked text + red pill keyword. Tier list / must-know."""
     t=f"<div style='display:inline-block;background:#FFD23F;color:{NAVY};font-weight:800;font-size:34px;padding:6px 18px;border-radius:8px;margin-top:18px'>{tag}</div>" if tag else ""
     W="font-weight:900;font-size:112px;line-height:.98;color:#fff;letter-spacing:-3px;text-transform:uppercase"
-    return f"""<body><img class=full src='{_img(photo)}'><div class=sh></div><div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>
+    return f"""<body><img class=full src='{_img(photo)}' style='{IMGT if tint else ""}'>{TINT if tint else "<div class=sh></div>"}{LOGO if logo else ""}<div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>
 <div style='{W}'>{top}</div>
 <div style='display:inline-block;background:#fff;border-radius:24px;padding:4px 30px;margin:12px 0'><span style='{W};color:{RED}'>{pill}</span></div>
 <div style='{W}'>{bottom}</div>{t}</div></body>"""
