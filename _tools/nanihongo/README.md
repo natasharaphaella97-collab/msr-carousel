@@ -21,3 +21,7 @@ ARAHAN NANA 4 Des 2026 soal foto cover: "bebas aturin, pokok menarik n bisa vira
 - Foto besar (izakaya, sannenzaka, kimono sakura, sakura boat, bambu) untuk full-bleed; foto kecil untuk background tipis cover kanji.
 - Tetap: rotasi tipe cover, jangan foto sama 2 cover berturut-turut, sakura hanya kalau topiknya musim semi/sakura.
 - Auto-learn: catat cover foto vs polos di Cover log, ikuti yang save/share-nya lebih tinggi.
+
+ATURAN NANA 7 Des 2026: "Carousel e kok banyak yg ga ada background e?" → SEMUA cover WAJIB pakai foto background.
+- Pakai sticker / stack (foto full) atau kanji (merah + foto tipis). editorial (putih polos) & hinomaru (navy polos) JANGAN dipakai lagi.
+- Rotasi tetap: jangan tipe sama / foto sama 2 cover berturut-turut.
