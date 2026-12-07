@@ -25,3 +25,7 @@ ARAHAN NANA 4 Des 2026 soal foto cover: "bebas aturin, pokok menarik n bisa vira
 ATURAN NANA 7 Des 2026: "Carousel e kok banyak yg ga ada background e?" → SEMUA cover WAJIB pakai foto background.
 - Pakai sticker / stack (foto full) atau kanji (merah + foto tipis). editorial (putih polos) & hinomaru (navy polos) JANGAN dipakai lagi.
 - Rotasi tetap: jangan tipe sama / foto sama 2 cover berturut-turut.
+
+ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg foto polos km kasih logo na nihongo".
+- Cover foto ada 3 rasa, DI-MIX di grid: (1) foto natural + logo (sticker/stack logo=True), (2) foto biru navy (sticker/stack tint=True, tanpa logo), (3) kanji merah + foto tipis.
+- Foto natural WAJIB logo=True. Jangan 2 rasa sama berturut-turut.
