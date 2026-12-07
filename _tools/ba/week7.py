@@ -10,7 +10,8 @@ Y = "#FFC72C"
 ADDR = "\n\n📍Toko Besi Bintang Abadi Sidoarjo\nRaya Taman no 33 Sidoarjo\n082231681762 / 081938889094\n\n"
 WM = ["Toko Besi Bintang Abadi", "Toko Besi Bintang Abadi · Sidoarjo",
       "Toko Besi Bintang Abadi Sidoarjo · 0822-3168-1762", "Toko Besi Bintang Abadi · 0822-3168-1762",
-      "Toko Besi Bintang Abadi · Raya Taman 33, Sidoarjo<br>0822-3168-1762 / 0819-3888-9094"]
+      "Toko Besi Bintang Abadi · Raya Taman 33, Sidoarjo<br>0822-3168-1762 / 0819-3888-9094",
+      "bintangabadisteel.com", "Toko Besi Bintang Abadi · bintangabadisteel.com"]
 
 CSS = f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
