@@ -16,4 +16,4 @@ Tujuan: tiap hari ada 1 foto produk Nail Lab / Usagi Utopia di Google Business P
 
 ## Aturan post (Metricool brand 7774098, timezone Asia/Bangkok)
 - Per hari: `gmb` publication 10:00 WIB (teks) + `gmb` photo 10:05 WIB (gambar sama, teks kosong).
-- Teks: tanpa @handle, tanpa nomor HP/WA, tanpa alamat. Tutup dengan "Tanya stok dan harga lewat tombol chat di profil ini." atau "mampir langsung ke studio". Jangan sebut harga. Sebut "Nail Lab Surabaya Barat (Usagi Utopia Nail Supplies)".
+- Teks: tanpa @handle, tanpa nomor HP/WA, tanpa alamat. Tutup bergantian: "Tanya stok dan harga lewat tombol Telepon di profil ini, atau mampir langsung ke studio." / "Klik Rute di profil ini untuk mampir ke studio, atau telepon dulu untuk cek stok." JANGAN tulis "tombol chat" (fitur chat GBP sudah dimatikan Google). Jangan sebut harga. Sebut "Nail Lab Surabaya Barat (Usagi Utopia Nail Supplies)".
