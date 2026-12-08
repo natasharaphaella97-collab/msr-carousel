@@ -69,8 +69,9 @@ slides = [
 
 INFO = '''<div class="info"><div class="ph">08976849715 | 081938889094</div><div>Raya Kali Rungkut No. 19, Surabaya</div><div class="sp">Shopee: abadijaya89</div></div>'''
 
-TOP = 190 if H > 1400 else 165      # below logo
-BOT = 340 if H > 1400 else 300      # keep clear of TikTok bottom UI
+TT = H > 1400                       # TikTok layout: safe zone (search bar atas, avatar/caption bawah, tombol kanan)
+TOP = 420 if TT else 165
+BOT = 365 if TT else 300
 
 # background pattern: faint white outline icons (bolt, gear, plug, bulb)
 import os
@@ -99,6 +100,7 @@ def pat():
     return f'<svg class="pat" viewBox="0 0 1080 1440" preserveAspectRatio="xMidYMid slice">{g}</svg>'
 
 INFO2 = '''<div class="info2"><div>Raya Kali Rungkut No. 19, Surabaya</div><div class="row"><span><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#222" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> 08976849715</span></div><div class="sp2">Shopee: abadijaya89</div></div>'''
+INFO2T = '<div class="info2t"><div>Raya Kali Rungkut No. 19, Surabaya</div><div>☎ 08976849715 &nbsp;·&nbsp; <b>Shopee: abadijaya89</b></div></div>'
 CSS = f'''
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:{H}px;overflow:hidden;background:{Y};font-family:Montserrat;color:{N};position:relative}}
@@ -107,28 +109,30 @@ body{{width:1080px;height:{H}px;overflow:hidden;background:{Y};font-family:Monts
 .haz{{position:absolute;left:0;right:0;bottom:{300 if H>1400 else 270}px;height:26px;transform-origin:left bottom;transform:translateY({300*0.30 if H>1400 else 270*0.30}px) rotate(-{__import__('math').degrees(__import__('math').atan((300 if H>1400 else 270)*0.30/1080)):.3f}deg);background:repeating-linear-gradient(-45deg,#141414 0 22px,#FFD200 22px 44px);width:1120px}}
 .bigbolt{{position:absolute;right:-10px;bottom:{20 if H>1400 else 10}px;width:{380 if H>1400 else 350}px;height:{583 if H>1400 else 537}px}}
 .pat{{position:absolute;inset:0;width:100%;height:100%;opacity:.35}}
-.logo{{position:absolute;left:56px;top:{44 if H>1400 else 30}px;display:flex;align-items:center;gap:20px;font-weight:800;font-size:48px}}
+.logo{{position:absolute;left:56px;top:{150 if TT else 30}px;display:flex;align-items:center;gap:20px;font-weight:800;font-size:48px}}
 .logo img{{width:124px;height:124px}} .logo span{{color:{N}}}
 .wrap{{position:absolute;left:64px;right:64px;top:{TOP}px;bottom:{BOT}px;display:flex;flex-direction:column;justify-content:center}}
-.label{{align-self:flex-start;background:{N};color:{Y};font-weight:900;font-size:38px;padding:8px 20px;border-radius:6px;margin-bottom:22px}}
-h1{{font-family:Anton;font-weight:400;line-height:1.02;text-transform:uppercase;width:900px}}
+.label{{align-self:flex-start;background:{N};color:{Y};font-weight:900;font-size:{32 if TT else 38}px;padding:6px 18px;border-radius:6px;margin-bottom:{14 if TT else 22}px}}
+h1{{font-family:Anton;font-weight:400;line-height:1.02;text-transform:uppercase;width:{820 if TT else 900}px}}
 h1 y{{color:{B}}}
-.line{{width:520px;height:6px;background:{N};margin:32px 0 30px;border-radius:3px;flex:none}}
-.body{{font-size:{50 if H>1400 else 44}px;font-weight:700;line-height:1.3;width:640px}}
+.line{{width:520px;height:6px;background:{N};margin:{'20px 0 18px' if TT else '32px 0 30px'};border-radius:3px;flex:none}}
+.body{{font-size:{40 if TT else 44}px;font-weight:700;line-height:1.3;width:640px}}
 .body b{{color:{B};font-weight:900}}
-.box{{margin-top:36px;background:{N};padding:26px 30px;font-size:46px;font-weight:800;line-height:1.3;color:{Y};width:640px;border-radius:8px}}
+.box{{margin-top:{22 if TT else 36}px;background:{N};padding:{'18px 24px' if TT else '26px 30px'};font-size:{38 if TT else 46}px;font-weight:800;line-height:1.3;color:{Y};width:640px;border-radius:8px}}
 .lt{{font-size:42px;font-weight:600;margin-top:30px}}
-.list div{{font-size:48px;font-weight:900;margin-top:14px}}
+.list div{{font-size:{40 if TT else 48}px;font-weight:900;margin-top:{6 if TT else 14}px}}
 .list div:before{{content:"■  ";color:{B}}}
-.checks div{{display:flex;gap:22px;align-items:flex-start;font-size:42px;font-weight:800;line-height:1.22;margin-top:20px;width:640px}}
+.checks div{{display:flex;gap:22px;align-items:flex-start;font-size:{36 if TT else 42}px;font-weight:800;line-height:1.22;margin-top:{12 if TT else 20}px;width:640px}}
 .checks i{{flex:0 0 62px;height:62px;border-radius:10px;background:{N};color:{Y};font-style:normal;font-weight:900;font-size:46px;text-align:center;line-height:62px}}
-.q{{font-size:60px;font-weight:900;line-height:1.2;width:640px}}
-.qs{{font-size:52px;font-weight:900;color:{B};margin-top:18px}}
+.q{{font-size:{50 if TT else 60}px;font-weight:900;line-height:1.2;width:640px}}
+.qs{{font-size:{44 if TT else 52}px;font-weight:900;color:{B};margin-top:18px}}
 .ic{{align-self:flex-end;margin-top:-60px;width:300px;height:300px;flex:none}}
 .ic svg{{width:100%;height:100%}}
 .info{{position:absolute;left:64px;width:952px;left:64px;bottom:{50 if H>1400 else 36}px;background:#fff;border-radius:36px;padding:28px 20px;text-align:center;font-family:Poppins;font-weight:500;font-size:38px;color:#222;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.08)}}
 .info .ph{{font-family:Poppins;font-weight:900;font-size:50px;color:#111;line-height:1.3}}
 .info .sp{{font-family:Poppins;font-weight:700;font-size:40px;color:#C9881A}}
+.info2t{{position:absolute;left:56px;width:840px;top:300px;background:#fff;border-radius:26px;padding:12px 24px;font-family:Montserrat;font-weight:600;font-size:32px;color:#222;line-height:1.35;text-align:left}}
+.info2t b{{font-family:Poppins;font-weight:700;color:#C9881A}}
 .info2{{position:absolute;left:100px;right:100px;bottom:{70 if H>1400 else 50}px;background:#fff;border-radius:32px;padding:20px 20px;text-align:center;font-family:Montserrat;font-weight:500;font-size:36px;color:#222;line-height:1.45}}
 .info2 .sp2{{font-family:Poppins;font-weight:700;font-size:36px;color:#C9881A;margin-top:2px}}
 .info2 .row{{display:flex;justify-content:center;gap:56px;margin-top:4px}} .info2 .row span{{display:flex;align-items:center;gap:10px}}
@@ -144,6 +148,7 @@ def html(s):
     c += f'<div class="wrap"{wrap_style}>'
     if s.get('label'): c += f'<div class="label">{s["label"]}</div>'
     hs = (132 if len(s['h'])<=48 else 116) if s.get('cover') else (96 if s.get('ic2') else (104 if len(s['h']) > 40 else 128))
+    if TT: hs = int(hs*(0.82 if s.get('cover') else 0.78))
     wd = 'width:780px;' if s.get('cover') else ''
     c += f'<h1 style="font-size:{hs}px;{wd}">{s["h"]}</h1><div class="line"></div>'
     if s.get('body'): c += f'<div class="body">{s["body"]}</div>'
@@ -160,7 +165,7 @@ def html(s):
             sz = 220 - (0 if H > 1400 else 40)
             c += f'<div class="ic" style="width:{sz}px;height:{sz}px">{ICONS[s["icon"]]}</div>'
     c += '</div>'
-    c += INFO2
+    c += INFO2T if TT else INFO2
     return f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{c}</body></html>'
 
 import json, os as _os
