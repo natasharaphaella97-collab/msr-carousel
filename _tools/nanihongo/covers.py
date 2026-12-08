@@ -15,6 +15,17 @@ LOGO=("<div style='position:absolute;left:0;right:0;top:110px;text-align:center'
  "<div style='display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:10px 26px 10px 10px;box-shadow:0 6px 24px rgba(0,0,0,.25)'>"
  "<div style='width:66px;height:66px;border-radius:16px;background:#E8333C;color:#fff;font-family:\"Noto Sans CJK JP\";font-weight:900;font-size:46px;line-height:66px;text-align:center'>な</div>"
  "<div style='font-weight:800;font-size:34px;color:#1B2340;letter-spacing:.5px'>na nihongo</div></div></div>")
+# logo tanpa kotak putih (Nana 8 Des: tergantung foto - foto gelap di area logo pakai ini, foto terang tetap LOGO berkotak putih)
+LOGO_CLEAN=("<div style='position:absolute;left:0;right:0;top:110px;text-align:center'>"
+ "<div style='display:inline-flex;align-items:center;gap:16px'>"
+ "<div style='width:66px;height:66px;border-radius:16px;background:#E8333C;color:#fff;font-family:\"Noto Sans CJK JP\";font-weight:900;font-size:46px;line-height:66px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.35)'>な</div>"
+ "<div style='font-weight:800;font-size:36px;color:#fff;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.6)'>na nihongo</div></div></div>")
+def logo_for(photo, thr=110):
+    """Pilih logo otomatis: area logo (atas tengah) gelap -> LOGO_CLEAN, terang -> LOGO (kotak putih)."""
+    from PIL import Image, ImageOps
+    im=ImageOps.fit(Image.open(photo).convert('L'),(1080,1350))
+    m=sum(im.crop((280,80,800,230)).getdata())/(520*150)
+    return LOGO_CLEAN if m<thr else LOGO
 def _img(p):
     return "data:image/jpeg;base64,"+base64.b64encode(open(p,"rb").read()).decode()
 
@@ -30,7 +41,7 @@ def sticker(photo, lines, sub=None, tint=False, logo=False):
     """B. Photo + white sticker boxes. lines = list of str; wrap red words in <r>..</r>."""
     ls="".join(f"<div style='display:inline-block;background:#fff;border-radius:18px;padding:10px 26px;margin:6px 0;font-weight:800;font-size:62px;line-height:1.15;color:{NAVY}'>{l.replace('<r>',f'<span style=color:{RED}>').replace('</r>','</span>')}</div><br>" for l in lines)
     s=f"<div style='display:inline-block;background:{RED};color:#fff;border-radius:14px;padding:8px 22px;margin-top:14px;font-weight:700;font-size:36px'>{sub}</div>" if sub else ""
-    tn=(TINT if tint else '')+(LOGO if logo else '')
+    tn=(TINT if tint else '')+(logo_for(photo) if logo else '')
     ist=IMGT if tint else ''
     return f"<body><img class=full src='{_img(photo)}' style='{ist}'>{tn}<div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>{ls}{s}</div></body>"
 
@@ -38,7 +49,7 @@ def stack(photo, top, pill, bottom, tag=None, tint=False, logo=False):
     """C. Photo + giant white stacked text + red pill keyword. Tier list / must-know."""
     t=f"<div style='display:inline-block;background:#FFD23F;color:{NAVY};font-weight:800;font-size:34px;padding:6px 18px;border-radius:8px;margin-top:18px'>{tag}</div>" if tag else ""
     W="font-weight:900;font-size:112px;line-height:.98;color:#fff;letter-spacing:-3px;text-transform:uppercase"
-    return f"""<body><img class=full src='{_img(photo)}' style='{IMGT if tint else ""}'>{TINT if tint else "<div class=sh></div>"}{LOGO if logo else ""}<div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>
+    return f"""<body><img class=full src='{_img(photo)}' style='{IMGT if tint else ""}'>{TINT if tint else "<div class=sh></div>"}{logo_for(photo) if logo else ""}<div style='position:absolute;left:60px;right:60px;top:380px;text-align:center'>
 <div style='{W}'>{top}</div>
 <div style='display:inline-block;background:#fff;border-radius:24px;padding:4px 30px;margin:12px 0'><span style='{W};color:{RED}'>{pill}</span></div>
 <div style='{W}'>{bottom}</div>{t}</div></body>"""

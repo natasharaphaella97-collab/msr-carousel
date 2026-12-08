@@ -29,3 +29,5 @@ ATURAN NANA 7 Des 2026: "Carousel e kok banyak yg ga ada background e?" → SEMU
 ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg foto polos km kasih logo na nihongo".
 - Cover foto ada 3 rasa, DI-MIX di grid: (1) foto natural + logo (sticker/stack logo=True), (2) foto biru navy (sticker/stack tint=True, tanpa logo), (3) kanji merah + foto tipis.
 - Foto natural WAJIB logo=True. Jangan 2 rasa sama berturut-turut.
+
+- LOGO auto (8 Des): covers.py logo_for() cek terang/gelap area logo. Foto gelap -> logo tanpa kotak putih (LOGO_CLEAN), foto terang -> logo kotak putih. Cukup pakai logo=True.
