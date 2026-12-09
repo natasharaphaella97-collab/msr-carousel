@@ -9,7 +9,12 @@ ADDR = "\n\n📍Toko Besi Sumber Rejeki Jaya Surabaya\nRaya Kali Rungkut no 20 S
 WM = ["Toko Besi Sumber Rejeki Jaya", "Toko Besi Sumber Rejeki Jaya · Surabaya",
       "Toko Besi Sumber Rejeki Jaya · Rungkut, Surabaya", "Toko Besi Sumber Rejeki Jaya · WA 0822-3168-1793",
       "Toko Besi Sumber Rejeki Jaya Surabaya · 0822-3168-1793",
-      "Toko Besi Sumber Rejeki Jaya · Raya Kali Rungkut 20, Surabaya<br>0822-3168-1793 / 0819-3888-9094"]
+      "Toko Besi Sumber Rejeki Jaya · Raya Kali Rungkut 20, Surabaya<br>0822-3168-1793 / 0819-3888-9094",
+      "sumberrejekijaya.com", "Toko Besi Sumber Rejeki Jaya · sumberrejekijaya.com"]
+# 9 Des: Nana setuju web masuk watermark. Post yang sudah terjadwal di-render ulang hanya yang ada di WMO.
+import sys
+WMO = {"2026-12-13": "sumberrejekijaya.com", "2026-12-16": "Toko Besi Sumber Rejeki Jaya · sumberrejekijaya.com", "2026-12-19": "sumberrejekijaya.com"}
+ONLY = "--wmo" in sys.argv
 ALTGEN = ["toko besi Surabaya", "toko besi Rungkut Surabaya", "distributor besi Surabaya",
           "toko besi terdekat Surabaya", "jual besi Surabaya", "toko besi Surabaya Timur"]
 PROD = {"hollow": "jual hollow galvanis Surabaya", "wf": "jual besi WF Surabaya", "beton": "jual besi beton Surabaya",
@@ -49,15 +54,18 @@ with sync_playwright() as pw:
     prev_kw = None
     for k, (dt, src, label, kw, prod) in enumerate(PLAN):
         p = bys[src]
+        if ONLY and dt not in WMO: continue
+        wm = WMO.get(dt, WM[k % 6]) if ONLY else WM[k % len(WM)]
+        pre = "igw" if ONLY else "ig"
         assert kw != prev_kw, dt; prev_kw = kw
         slug = "srj-" + dt + "-" + src.split("-", 4)[4].removeprefix("ig-")
         d = REPO / slug; d.mkdir(exist_ok=True)
         slides = [s.replace(W.COVER, label or "") for s in p["slides"]]
         for i, body in enumerate(slides, 1):
             f = T / "_s.html"
-            f.write_text(f"<html><head><style>{W.CSS}</style></head><body style='--h:1350px'>{body}<div class=wm>{WM[k % len(WM)]}</div></body></html>")
+            f.write_text(f"<html><head><style>{W.CSS}</style></head><body style='--h:1350px'>{body}<div class=wm>{wm}</div></body></html>")
             pg.goto(f"file://{f}"); pg.wait_for_timeout(120)
-            pg.screenshot(path=str(d / f"ig-{i}.jpg"), type="jpeg", quality=92)
+            pg.screenshot(path=str(d / f"{pre}-{i}.jpg"), type="jpeg", quality=92)
         text = p["text"]
         if not text.endswith(IGEND): text = text.rstrip(" 👇") + IGEND
         cover = heads(slides[0])
@@ -69,8 +77,8 @@ with sync_playwright() as pw:
             elif i and len(h) < 28 and cover not in h: h = f"{cover.rstrip('?')} – {h}"
             alt.append(f"{pool[i]} - {h} | Sumber Rejeki Jaya")
         assert len({a.split(' - ')[0] for a in alt}) == len(alt), dt
-        out.append(dict(date=dt, slug=slug, n=len(slides), text=f"{kw}: {text}{ADDR}{tags(p['tags'])}", alt=alt))
+        out.append(dict(date=dt, slug=slug, n=len(slides), pre=pre, text=f"{kw}: {text}{ADDR}{tags(p['tags'])}", alt=alt))
     b.close()
 (T / "_s.html").unlink(missing_ok=True)
-json.dump(out, open(T / "srj_w1.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(T / ("srj_w1_wmo.json" if ONLY else "srj_w1.json"), "w"), ensure_ascii=False, indent=1)
 for o in out: print(o["date"], o["slug"], o["n"], o["text"].split("\n")[0][:70], "|", o["text"].split("\n")[-1])
