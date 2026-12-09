@@ -1,0 +1,76 @@
+"""SRJ IG+FB 10-20 Des: konten carousel BA diadaptasi ke SRJ (permintaan Nana 9 Des: "copy ke SRJ, beda topik digilir gpp").
+Topik SRJ di hari yang sama selalu beda dari topik BA hari itu. Watermark, caption, alt text, hashtag versi Surabaya."""
+import json, re, pathlib, html
+from playwright.sync_api import sync_playwright
+import week7 as W
+
+T = W.T; REPO = W.REPO
+ADDR = "\n\n📍Toko Besi Sumber Rejeki Jaya Surabaya\nRaya Kali Rungkut no 20 Surabaya\n082231681793 / 081938889094\n\n"
+WM = ["Toko Besi Sumber Rejeki Jaya", "Toko Besi Sumber Rejeki Jaya · Surabaya",
+      "Toko Besi Sumber Rejeki Jaya · Rungkut, Surabaya", "Toko Besi Sumber Rejeki Jaya · WA 0822-3168-1793",
+      "Toko Besi Sumber Rejeki Jaya Surabaya · 0822-3168-1793",
+      "Toko Besi Sumber Rejeki Jaya · Raya Kali Rungkut 20, Surabaya<br>0822-3168-1793 / 0819-3888-9094"]
+ALTGEN = ["toko besi Surabaya", "toko besi Rungkut Surabaya", "distributor besi Surabaya",
+          "toko besi terdekat Surabaya", "jual besi Surabaya", "toko besi Surabaya Timur"]
+PROD = {"hollow": "jual hollow galvanis Surabaya", "wf": "jual besi WF Surabaya", "beton": "jual besi beton Surabaya",
+        "plat": "jual plat besi Surabaya", "unp": "jual besi UNP Surabaya", "cnp": "jual besi CNP Surabaya"}
+IGEND = W.IGEND
+
+bys = {p["slug"]: p for p in W.P}
+# (tanggal SRJ, slug BA sumber, label cover, keyword caption, produk alt)
+PLAN = [
+    ("2026-12-10", "ba-2026-12-14-ig-hitung-pagar", None, "Jual hollow galvanis Surabaya", "hollow"),
+    ("2026-12-11", "ba-2026-12-14-tebak-berat-cnp", "TEBAK BERAT", "Toko besi Surabaya", "cnp"),
+    ("2026-12-12", "ba-2026-12-15-ig-ketuker-plat", None, "Toko besi Rungkut Surabaya", "plat"),
+    ("2026-12-13", "ba-2026-12-16-kaprah-tebal-bordes", "SALAH KAPRAH", "Distributor besi Surabaya", "plat"),
+    ("2026-12-14", "ba-2026-12-17-tebak-berat-unp", "TEBAK BERAT", "Toko besi Surabaya", "unp"),
+    ("2026-12-15", "ba-2026-12-18-ig-cek-hollow", None, "Jual hollow galvanis Surabaya", "hollow"),
+    ("2026-12-16", "ba-2026-12-19-kaprah-diameter-berat", "SALAH KAPRAH", "Jual besi beton Surabaya", "beton"),
+    ("2026-12-17", "ba-2026-12-19-tebak-berat-hollow-4x8", "TEBAK BERAT", "Jual hollow galvanis Surabaya", "hollow"),
+    ("2026-12-18", "ba-2026-12-16-ig-tebak-wf", None, "Jual besi WF Surabaya", "wf"),
+    ("2026-12-19", "ba-2026-12-17-ig-kaprah-hollow", None, "Toko besi Rungkut Surabaya", "hollow"),
+    ("2026-12-20", "ba-2026-12-19-ig-tebak-lembar-wiremesh", None, "Jual besi beton Surabaya", "beton"),
+]
+
+def heads(slide):
+    m = re.search(r"<h[12]>(.*?)</h[12]>", slide)
+    return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+
+def tags(t):
+    out = []
+    for x in t.replace("sidoarjo", "surabaya").split():
+        if x in out: x = "#tokobesirungkut"
+        out.append(x)
+    return " ".join(out)
+
+out = []
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1350})
+    prev_kw = None
+    for k, (dt, src, label, kw, prod) in enumerate(PLAN):
+        p = bys[src]
+        assert kw != prev_kw, dt; prev_kw = kw
+        slug = "srj-" + dt + "-" + src.split("-", 4)[4].removeprefix("ig-")
+        d = REPO / slug; d.mkdir(exist_ok=True)
+        slides = [s.replace(W.COVER, label or "") for s in p["slides"]]
+        for i, body in enumerate(slides, 1):
+            f = T / "_s.html"
+            f.write_text(f"<html><head><style>{W.CSS}</style></head><body style='--h:1350px'>{body}<div class=wm>{WM[k % len(WM)]}</div></body></html>")
+            pg.goto(f"file://{f}"); pg.wait_for_timeout(120)
+            pg.screenshot(path=str(d / f"ig-{i}.jpg"), type="jpeg", quality=92)
+        text = p["text"]
+        if not text.endswith(IGEND): text = text.rstrip(" 👇") + IGEND
+        cover = heads(slides[0])
+        pool = [PROD[prod]] + ALTGEN[k % 6:] + ALTGEN[:k % 6]
+        alt = []
+        for i, s in enumerate(slides):
+            h = heads(s) or cover
+            if i == len(slides) - 1: h = f"{cover} (Raya Kali Rungkut 20 Surabaya)"
+            elif i and len(h) < 28 and cover not in h: h = f"{cover.rstrip('?')} – {h}"
+            alt.append(f"{pool[i]} - {h} | Sumber Rejeki Jaya")
+        assert len({a.split(' - ')[0] for a in alt}) == len(alt), dt
+        out.append(dict(date=dt, slug=slug, n=len(slides), text=f"{kw}: {text}{ADDR}{tags(p['tags'])}", alt=alt))
+    b.close()
+(T / "_s.html").unlink(missing_ok=True)
+json.dump(out, open(T / "srj_w1.json", "w"), ensure_ascii=False, indent=1)
+for o in out: print(o["date"], o["slug"], o["n"], o["text"].split("\n")[0][:70], "|", o["text"].split("\n")[-1])
