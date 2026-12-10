@@ -148,8 +148,9 @@ def html(s):
     c += f'<div class="wrap"{wrap_style}>'
     if s.get('label'): c += f'<div class="label">{s["label"]}</div>'
     hs = (132 if len(s['h'])<=48 else 116) if s.get('cover') else (96 if s.get('ic2') else (104 if len(s['h']) > 40 else 128))
-    if TT: hs = int(hs*(0.82 if s.get('cover') else 0.78))
-    wd = 'width:780px;' if s.get('cover') else ''
+    if s.get('hook2'): hs = 104   # slide 2 = hook kedua, senada cover
+    if TT: hs = int(hs*(0.82 if (s.get('cover') or s.get('hook2')) else 0.78))
+    wd = 'width:780px;' if (s.get('cover') or s.get('hook2')) else ''
     c += f'<h1 style="font-size:{hs}px;{wd}">{s["h"]}</h1><div class="line"></div>'
     if s.get('body'): c += f'<div class="body">{s["body"]}</div>'
     if s.get('listtitle'): c += f'<div class="lt">{s["listtitle"]}</div>'
