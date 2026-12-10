@@ -1,0 +1,141 @@
+{
+ "_status": {
+  "tanggal_run": "2026-12-10",
+  "jadwal_penuh_sampai": "2026-12-24",
+  "foto_asli_belum_dipakai": 0,
+  "sedang_ngulang": true,
+  "error": null,
+  "catatan": "Run 10 Des: jadwal GBP cuma sampai 14 Des, diisi 15-24 Des (20 post) pakai ulang foto asli 2026-11 yang paling lama tidak dipakai, teks publication baru. Semua 20 foto asli sudah terpakai; aj-gbp/2026-12/ isinya kartu teks (tidak dipakai lagi). Butuh foto asli baru dari toko."
+ },
+ "_catatan": "log dibangun 2026-12-10 dari getScheduledPosts (cocok mediaAltText). 5-6 Des = kartu, bukan foto asli.",
+ "entries": [
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc250f-125a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-23"
+  },
+  {
+   "file": "aj-gbp/2026-11/mpcb-schneider-gv2me08-2-5-4a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-24"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100f-15a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-25"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc250f-200a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-26"
+  },
+  {
+   "file": "aj-gbp/2026-11/mpcb-schneider-gv2me08-2-5-4a-dus-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-27"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100b-50a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-28"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100n-50a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-29"
+  },
+  {
+   "file": "aj-gbp/2026-11/motor-circuit-breaker-schneider-gv2me08-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-11-30"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100b-30a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-01"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc250f3125-125a-dus-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-02"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100f-75a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-03"
+  },
+  {
+   "file": "aj-gbp/2026-11/mpcb-schneider-gv2me-tampak-samping-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-04"
+  },
+  {
+   "file": "aj-gbp/2026-12/kontaktor-schneider-tesys-lc1d-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-05"
+  },
+  {
+   "file": "aj-gbp/2026-12/mcb-schneider-acti9-ic60n-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-06"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-listrik-3-phase-lampu-rst-voltmeter-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-07"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-distribusi-6-mccb-busbar-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-08"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-kontrol-genset-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-09"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-sdp-mccb-mcb-busbar-tembaga-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-10"
+  },
+  {
+   "file": "aj-gbp/2026-11/box-panel-3-phase-lampu-indikator-voltmeter-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-11"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-distribusi-mccb-schneider-kontaktor-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-12"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-distribusi-mccb-mcb-timer-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-13"
+  },
+  {
+   "file": "aj-gbp/2026-11/panel-kapasitor-bank-kontaktor-mccb-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-14"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc250f-125a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-15"
+  },
+  {
+   "file": "aj-gbp/2026-11/mpcb-schneider-gv2me08-2-5-4a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-16"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100f-15a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-17"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100b-50a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-18"
+  },
+  {
+   "file": "aj-gbp/2026-11/mpcb-schneider-gv2me08-2-5-4a-dus-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-19"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc250f-200a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-20"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100n-50a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-21"
+  },
+  {
+   "file": "aj-gbp/2026-11/motor-circuit-breaker-schneider-gv2me08-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-22"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc100b-30a-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-23"
+  },
+  {
+   "file": "aj-gbp/2026-11/mccb-schneider-ezc250f3125-125a-dus-toko-listrik-abadi-jaya-surabaya.jpg",
+   "tanggal_pakai": "2026-12-24"
+  }
+ ]
+}
