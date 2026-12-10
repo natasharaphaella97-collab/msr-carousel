@@ -15,11 +15,26 @@ WM = ["Toko Besi Sumber Rejeki Jaya", "Toko Besi Sumber Rejeki Jaya · Surabaya"
 import sys
 WMO = {"2026-12-13": "sumberrejekijaya.com", "2026-12-16": "Toko Besi Sumber Rejeki Jaya · sumberrejekijaya.com", "2026-12-19": "sumberrejekijaya.com"}
 ONLY = "--wmo" in sys.argv
+RED = "--red" in sys.argv  # render ulang 10 Des, watermark sama dengan yang sudah terjadwal
 ALTGEN = ["toko besi Surabaya", "toko besi Rungkut Surabaya", "distributor besi Surabaya",
           "toko besi terdekat Surabaya", "jual besi Surabaya", "toko besi Surabaya Timur"]
 PROD = {"hollow": "jual hollow galvanis Surabaya", "wf": "jual besi WF Surabaya", "beton": "jual besi beton Surabaya",
         "plat": "jual plat besi Surabaya", "unp": "jual besi UNP Surabaya", "cnp": "jual besi CNP Surabaya"}
 IGEND = W.IGEND
+# 10 Des: Nana komplain SRJ "biru2 kyk BA". Gaya SRJ ikut reel SRJ: merah marun + putih, lencana putih "S Sumber Rejeki Jaya", pill merah web.
+R = "#C8102E"
+SRJCSS = f"""
+.sh{{background:linear-gradient(180deg,rgba(62,6,14,.82) 0%,rgba(62,6,14,.64) 55%,rgba(62,6,14,.32) 100%)}}
+.tag{{background:{R};color:#fff}}
+.card{{background:rgba(110,10,24,.80);border:2px solid rgba(255,170,170,.35)}}
+.row{{border-bottom:2px solid rgba(255,170,170,.3)}}
+.cta{{background:{R};color:#fff}}
+.badge{{position:absolute;top:96px;left:72px;display:flex;align-items:center;gap:14px;background:#fff;border-radius:999px;padding:10px 26px 10px 10px;color:#2a0a10;font-weight:800;font-size:30px}}
+.badge i{{display:inline-flex;width:50px;height:50px;border-radius:50%;background:{R};color:#fff;font-style:normal;font-weight:900;font-size:30px;align-items:center;justify-content:center}}
+.pill{{display:inline-block;background:{R};color:#fff;border-radius:999px;padding:8px 24px}}
+"""
+BADGE = "<div class=badge><i>S</i>Sumber Rejeki Jaya</div>"
+def wmhtml(w): return w.replace("sumberrejekijaya.com", "<span class=pill>sumberrejekijaya.com</span>")
 
 bys = {p["slug"]: p for p in W.P}
 # (tanggal SRJ, slug BA sumber, label cover, keyword caption, produk alt)
@@ -55,15 +70,15 @@ with sync_playwright() as pw:
     for k, (dt, src, label, kw, prod) in enumerate(PLAN):
         p = bys[src]
         if ONLY and dt not in WMO: continue
-        wm = WMO.get(dt, WM[k % 6]) if ONLY else WM[k % len(WM)]
-        pre = "igw" if ONLY else "ig"
+        wm = WMO.get(dt, WM[k % 6]) if (ONLY or RED) else WM[k % len(WM)]
+        pre = "igr" if RED else ("igw" if ONLY else "ig")
         assert kw != prev_kw, dt; prev_kw = kw
         slug = "srj-" + dt + "-" + src.split("-", 4)[4].removeprefix("ig-")
         d = REPO / slug; d.mkdir(exist_ok=True)
         slides = [s.replace(W.COVER, label or "") for s in p["slides"]]
         for i, body in enumerate(slides, 1):
             f = T / "_s.html"
-            f.write_text(f"<html><head><style>{W.CSS}</style></head><body style='--h:1350px'>{body}<div class=wm>{wm}</div></body></html>")
+            f.write_text(f"<html><head><style>{W.CSS}{SRJCSS}</style></head><body style='--h:1350px'>{body}{BADGE}<div class=wm>{wmhtml(wm)}</div></body></html>")
             pg.goto(f"file://{f}"); pg.wait_for_timeout(120)
             pg.screenshot(path=str(d / f"{pre}-{i}.jpg"), type="jpeg", quality=92)
         text = p["text"]
@@ -80,5 +95,5 @@ with sync_playwright() as pw:
         out.append(dict(date=dt, slug=slug, n=len(slides), pre=pre, text=f"{kw}: {text}{ADDR}{tags(p['tags'])}", alt=alt))
     b.close()
 (T / "_s.html").unlink(missing_ok=True)
-json.dump(out, open(T / ("srj_w1_wmo.json" if ONLY else "srj_w1.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(T / ("srj_w1_red.json" if RED else "srj_w1_wmo.json" if ONLY else "srj_w1.json"), "w"), ensure_ascii=False, indent=1)
 for o in out: print(o["date"], o["slug"], o["n"], o["text"].split("\n")[0][:70], "|", o["text"].split("\n")[-1])
