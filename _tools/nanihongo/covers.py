@@ -61,10 +61,10 @@ def hinomaru(tag, head, sub):
 <div style='font-weight:900;font-size:92px;line-height:1.05;margin-top:36px'>{head}</div><div style='font-size:40px;color:#cfd5e6;margin-top:28px'>{sub}</div></div></body>"""
 
 def kanji(k, romaji, arti, hook, photo=None):
-    """E. Giant kanji on cream. Vocab / 1 kata per post."""
+    """E. Giant kanji on red. Blok teks di tengah vertikal (Nana 10 Des: "kurang center")."""
     bg=f"<img class=full src='{_img(photo)}' style='opacity:.22;mix-blend-mode:luminosity;filter:grayscale(1) contrast(1.1)'>" if photo else ""
-    return f"""<body style='background:{RED};color:#fff'>{bg}<div style='position:absolute;left:0;right:0;top:220px;text-align:center'>
-<div style='font-family:"Noto Sans CJK JP";font-weight:900;font-size:300px;line-height:1;color:#fff'>{k}</div>
+    return f"""<body style='background:{RED};color:#fff'>{bg}<div style='position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center'>
+<div style='font-family:"Noto Sans CJK JP";font-weight:900;font-size:{300 if len(k)<=2 else 250}px;line-height:1;color:#fff'>{k}</div>
 <div style='font-weight:700;font-size:48px;margin-top:30px;letter-spacing:2px'>{romaji}</div>
 <div style='font-weight:900;font-size:76px;margin-top:10px'>{arti}</div>
 <div style='display:inline-block;margin-top:40px;background:{NAVY};color:#fff;font-weight:700;font-size:38px;padding:14px 30px;border-radius:14px'>{hook}</div></div></body>"""
