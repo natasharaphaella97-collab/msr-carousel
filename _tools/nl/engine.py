@@ -29,7 +29,7 @@ em{font-style:normal;color:#C2416B}
 def cover(h):
     top = int(spec.get('TOP',0.16)*h)
     cred = f"<div class='cred'>{spec['CREDIT']}</div>" if spec.get('CREDIT') else ''
-    return (f"<div class='cover' style=\"background-image:url('{data_uri(spec['PHOTO'])}');background-position:{spec.get('POS','50% 50%')}\"></div>"
+    return (f"<div class='cover' style=\"background-image:url('{data_uri(spec['PHOTO'])}');background-position:{spec.get('POS','50% 50%')}" + (f";background-size:auto {spec['ZOOM']}%" if spec.get('ZOOM') else '') + "\"></div>"
             f"<div class='hl' style='top:{top}px'>{spec['HEADLINE']}</div>{cred}"
             + (f"<img src='{spec['COVER_LOGO']}' style='position:absolute;left:50%;transform:translateX(-50%);top:46px;width:300px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))'>" if spec.get('COVER_LOGO') else ''))
 pages = [None] + spec['SLIDES']
