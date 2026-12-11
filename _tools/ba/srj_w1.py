@@ -65,38 +65,39 @@ def tags(t):
         out.append(x)
     return " ".join(out)
 
-out = []
-with sync_playwright() as pw:
-    b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": H})
-    prev_kw = None
-    for k, (dt, src, label, kw, prod) in enumerate(PLAN):
-        p = bys[src]
-        if ONLY and dt not in WMO: continue
-        if T34 and dt != "2026-12-12": continue
-        wm = WMO.get(dt, WM[k % 6]) if (ONLY or RED) else WM[k % len(WM)]
-        pre = "ig34" if T34 else "igr" if RED else ("igw" if ONLY else "ig")
-        assert kw != prev_kw, dt; prev_kw = kw
-        slug = "srj-" + dt + "-" + src.split("-", 4)[4].removeprefix("ig-")
-        d = REPO / slug; d.mkdir(exist_ok=True)
-        slides = [s.replace(W.COVER, label or "") for s in p["slides"]]
-        for i, body in enumerate(slides, 1):
-            f = T / "_s.html"
-            f.write_text(f"<html><head><style>{W.CSS}{SRJCSS}</style></head><body style='--h:{H}px'>{body}{BADGE}<div class=wm style='bottom:{110 if T34 else 48}px'>{wmhtml(wm)}</div></body></html>")
-            pg.goto(f"file://{f}"); pg.wait_for_timeout(120)
-            pg.screenshot(path=str(d / f"{pre}-{i}.jpg"), type="jpeg", quality=92)
-        text = p["text"]
-        if not text.endswith(IGEND): text = text.rstrip(" 👇") + IGEND
-        cover = heads(slides[0])
-        pool = [PROD[prod]] + ALTGEN[k % 6:] + ALTGEN[:k % 6]
-        alt = []
-        for i, s in enumerate(slides):
-            h = heads(s) or cover
-            if i == len(slides) - 1: h = f"{cover} (Raya Kali Rungkut 20 Surabaya)"
-            elif i and len(h) < 28 and cover not in h: h = f"{cover.rstrip('?')} – {h}"
-            alt.append(f"{pool[i]} - {h} | Sumber Rejeki Jaya")
-        assert len({a.split(' - ')[0] for a in alt}) == len(alt), dt
-        out.append(dict(date=dt, slug=slug, n=len(slides), pre=pre, text=f"{kw}: {text}{ADDR}{tags(p['tags'])}", alt=alt))
-    b.close()
-(T / "_s.html").unlink(missing_ok=True)
-json.dump(out, open(T / ("srj_w1_t34.json" if T34 else "srj_w1_red.json" if RED else "srj_w1_wmo.json" if ONLY else "srj_w1.json"), "w"), ensure_ascii=False, indent=1)
-for o in out: print(o["date"], o["slug"], o["n"], o["text"].split("\n")[0][:70], "|", o["text"].split("\n")[-1])
+if __name__ == "__main__":
+    out = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": H})
+        prev_kw = None
+        for k, (dt, src, label, kw, prod) in enumerate(PLAN):
+            p = bys[src]
+            if ONLY and dt not in WMO: continue
+            if T34 and dt != "2026-12-12": continue
+            wm = WMO.get(dt, WM[k % 6]) if (ONLY or RED) else WM[k % len(WM)]
+            pre = "ig34" if T34 else "igr" if RED else ("igw" if ONLY else "ig")
+            assert kw != prev_kw, dt; prev_kw = kw
+            slug = "srj-" + dt + "-" + src.split("-", 4)[4].removeprefix("ig-")
+            d = REPO / slug; d.mkdir(exist_ok=True)
+            slides = [s.replace(W.COVER, label or "") for s in p["slides"]]
+            for i, body in enumerate(slides, 1):
+                f = T / "_s.html"
+                f.write_text(f"<html><head><style>{W.CSS}{SRJCSS}</style></head><body style='--h:{H}px'>{body}{BADGE}<div class=wm style='bottom:{110 if T34 else 48}px'>{wmhtml(wm)}</div></body></html>")
+                pg.goto(f"file://{f}"); pg.wait_for_timeout(120)
+                pg.screenshot(path=str(d / f"{pre}-{i}.jpg"), type="jpeg", quality=92)
+            text = p["text"]
+            if not text.endswith(IGEND): text = text.rstrip(" 👇") + IGEND
+            cover = heads(slides[0])
+            pool = [PROD[prod]] + ALTGEN[k % 6:] + ALTGEN[:k % 6]
+            alt = []
+            for i, s in enumerate(slides):
+                h = heads(s) or cover
+                if i == len(slides) - 1: h = f"{cover} (Raya Kali Rungkut 20 Surabaya)"
+                elif i and len(h) < 28 and cover not in h: h = f"{cover.rstrip('?')} – {h}"
+                alt.append(f"{pool[i]} - {h} | Sumber Rejeki Jaya")
+            assert len({a.split(' - ')[0] for a in alt}) == len(alt), dt
+            out.append(dict(date=dt, slug=slug, n=len(slides), pre=pre, text=f"{kw}: {text}{ADDR}{tags(p['tags'])}", alt=alt))
+        b.close()
+    (T / "_s.html").unlink(missing_ok=True)
+    json.dump(out, open(T / ("srj_w1_t34.json" if T34 else "srj_w1_red.json" if RED else "srj_w1_wmo.json" if ONLY else "srj_w1.json"), "w"), ensure_ascii=False, indent=1)
+    for o in out: print(o["date"], o["slug"], o["n"], o["text"].split("\n")[0][:70], "|", o["text"].split("\n")[-1])

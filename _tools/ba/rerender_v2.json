@@ -1,0 +1,249 @@
+{
+ "ba": [
+  {
+   "date": "2026-12-14",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-14-ig-hitung-pagar",
+   "n": 5,
+   "pre": "igv2",
+   "cover": "hollow-1.jpg"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-14-istilah-pengiriman",
+   "n": 6,
+   "pre": "ttv2",
+   "cover": "n-truk-0.jpg"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-14-tebak-berat-cnp",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "n-rak-0.jpg"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-15-ig-ketuker-plat",
+   "n": 6,
+   "pre": "igv2",
+   "cover": "n-plat-1.jpg"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-15-kaprah-hollow-4x4",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "hollow-4.jpg"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-15-tebak-berat-wf",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "n-wf-2.jpg"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-16-ig-tebak-wf",
+   "n": 5,
+   "pre": "igv2",
+   "cover": "n-wf-0.jpg"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-16-istilah-pengerjaan",
+   "n": 6,
+   "pre": "ttv2",
+   "cover": "plat-1.jpg"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-16-kaprah-tebal-bordes",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "n-truk-2.jpg"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-17-ig-kaprah-hollow",
+   "n": 5,
+   "pre": "igv2",
+   "cover": "hollow-8.jpg"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-17-tebak-berat-unp",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "unp.jpg"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-17-tebak-berat-wiremesh",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "kawatram-1.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-18-ig-cek-hollow",
+   "n": 5,
+   "pre": "igv2",
+   "cover": "n-hollow-10.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-18-istilah-sama-aja",
+   "n": 6,
+   "pre": "ttv2",
+   "cover": "n-rak-1.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-18-kaprah-wiremesh-lembar",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "kawatram-7.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-19-ig-tebak-lembar-wiremesh",
+   "n": 5,
+   "pre": "igv2",
+   "cover": "n-kawatram-2.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-19-kaprah-diameter-berat",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "n-batoko-0.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-19-tebak-berat-hollow-4x8",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "n-hollow-15.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "10:00",
+   "net": "ig",
+   "slug": "ba-2026-12-20-ig-beda-nama",
+   "n": 6,
+   "pre": "igv2",
+   "cover": "n-sikulubang-1.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "10:00",
+   "net": "tt",
+   "slug": "ba-2026-12-20-istilah-proyek",
+   "n": 6,
+   "pre": "ttv2",
+   "cover": "n-truk-1.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "18:30",
+   "net": "tt",
+   "slug": "ba-2026-12-20-tebak-berat-plat-strip",
+   "n": 5,
+   "pre": "ttv2",
+   "cover": "n-plat-1.jpg"
+  }
+ ],
+ "srj": [
+  {
+   "date": "2026-12-12",
+   "slug": "srj-2026-12-12-ketuker-plat",
+   "n": 6,
+   "cover": "n-srjtoko-1.jpg"
+  },
+  {
+   "date": "2026-12-13",
+   "slug": "srj-2026-12-13-kaprah-tebal-bordes",
+   "n": 5,
+   "cover": "n-srjtoko-2.jpg"
+  },
+  {
+   "date": "2026-12-14",
+   "slug": "srj-2026-12-14-tebak-berat-unp",
+   "n": 5,
+   "cover": "wf-2.jpg"
+  },
+  {
+   "date": "2026-12-15",
+   "slug": "srj-2026-12-15-cek-hollow",
+   "n": 5,
+   "cover": "hollow-2.jpg"
+  },
+  {
+   "date": "2026-12-16",
+   "slug": "srj-2026-12-16-kaprah-diameter-berat",
+   "n": 5,
+   "cover": "n-srjtoko-1.jpg"
+  },
+  {
+   "date": "2026-12-17",
+   "slug": "srj-2026-12-17-tebak-berat-hollow-4x8",
+   "n": 5,
+   "cover": "hollow-5.jpg"
+  },
+  {
+   "date": "2026-12-18",
+   "slug": "srj-2026-12-18-tebak-wf",
+   "n": 5,
+   "cover": "wf-3.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "slug": "srj-2026-12-19-kaprah-hollow",
+   "n": 5,
+   "cover": "hollow-9.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "slug": "srj-2026-12-20-tebak-lembar-wiremesh",
+   "n": 5,
+   "cover": "kawatram-2.jpg"
+  }
+ ]
+}
