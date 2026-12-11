@@ -10,7 +10,9 @@ def steps(title, lst):
     return f"<div class='pad'><h1 style='font-size:96px'>{title}</h1>{rows}</div>"
 def hook2(big, small):
     # slide 2 = hook kedua (IG bisa nampilin ulang post mulai slide 2)
-    return (f"<div class='pad' style='top:130px'><h1 style='font-size:112px'>{big}</h1>"
+    # vertikal di tengah (agak naik 6% biar aman dari UI TikTok bawah)
+    return (f"<div style='position:absolute;left:86px;right:110px;top:0;bottom:12%;display:flex;flex-direction:column;justify-content:center'>"
+            f"<h1 style='font-size:112px'>{big}</h1>"
             f"<p style='font-weight:700;font-size:54px;margin-top:60px'>{small}</p></div>")
 def levels(title, rows):
     # rows: [(label, detail, price)] -> tabel 3 level (slide visual non-foto)
