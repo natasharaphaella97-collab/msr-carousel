@@ -4,7 +4,7 @@ import numpy as np
 FB='/tmp/fonts/Poppins-Black.ttf'; FBo='/tmp/fonts/Poppins-Bold.ttf'
 DJ='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 Y=(254,200,20); DARK=(20,20,20)
-def make_logo(src='/mnt/user-data/uploads/b00361f0-Abadi_Jaya_2.PNG',out='/home/claude/aj/logo_icon.png'):
+def make_logo(src='/home/claude/msr-carousel/_tools/aj-gbp/logo_full_src.png',out='/home/claude/aj/logo_icon.png'):
     im=Image.open(src).convert('RGBA'); a=np.array(im)
     rgb=im.convert('RGB'); ImageDraw.floodfill(rgb,(0,0),(255,0,255),thresh=40)
     m=np.array(rgb); bg=(m[:,:,0]==255)&(m[:,:,1]==0)&(m[:,:,2]==255); a[bg,3]=0
