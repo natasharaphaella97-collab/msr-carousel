@@ -1,15 +1,41 @@
 {
- "note": "1 titik (lokasi toko), kedalaman 40",
- "res": {
-  "toko listrik terdekat": ">40",
-  "toko listrik surabaya": ">40",
-  "toko listrik terlengkap": ">40",
-  "mcb": ">17",
-  "mcb schneider": "single:Schneider Indonesia, PT.",
-  "mccb": "single:MCC",
-  "mccb schneider": "single:Schneider Indonesia, PT.",
-  "kontaktor": ">29",
-  "kontaktor schneider": "single:Schneider Indonesia, PT.",
-  "overload schneider": "single:Schneider Indonesia, PT."
- }
+ "note": "lokasi toko, top40, 3x cek, link Kunjungi situs dibuang",
+ "runs": [
+  {
+   "toko listrik terdekat": ">40",
+   "toko listrik surabaya": ">40",
+   "toko listrik terlengkap": ">40",
+   "mcb": ">14",
+   "mcb schneider": "single:Schneider Indonesia, PT.",
+   "mccb": "single:MCC",
+   "mccb schneider": "single:Schneider Indonesia, PT.",
+   "kontaktor": ">28",
+   "kontaktor schneider": "single:Schneider Indonesia, PT.",
+   "overload schneider": "single:Schneider Indonesia, PT."
+  },
+  {
+   "toko listrik terdekat": ">40",
+   "toko listrik surabaya": ">34",
+   "toko listrik terlengkap": ">40",
+   "mcb": ">16",
+   "mcb schneider": "single:Schneider Indonesia, PT.",
+   "mccb": "single:MCC",
+   "mccb schneider": "single:Schneider Indonesia, PT.",
+   "kontaktor": ">29",
+   "kontaktor schneider": "single:Schneider Indonesia, PT.",
+   "overload schneider": "single:Schneider Indonesia, PT."
+  },
+  {
+   "toko listrik terdekat": ">40",
+   "toko listrik surabaya": ">40",
+   "toko listrik terlengkap": ">40",
+   "mcb": ">16",
+   "mcb schneider": "single:Schneider Indonesia, PT.",
+   "mccb": "single:MCC",
+   "mccb schneider": "single:Schneider Indonesia, PT.",
+   "kontaktor": ">29",
+   "kontaktor schneider": "single:Schneider Indonesia, PT.",
+   "overload schneider": "single:Schneider Indonesia, PT."
+  }
+ ]
 }

@@ -16,7 +16,7 @@ async def main(store):
           feed=pg.locator('div[role="feed"]')
           for _ in range(5):
             await feed.evaluate("e=>e.scrollBy(0,3000)"); await pg.wait_for_timeout(1000)
-          names=await pg.eval_on_selector_all('div[role="feed"] a[aria-label]',"els=>els.map(e=>e.getAttribute('aria-label'))")
+          names=[x for x in await pg.eval_on_selector_all('div[role="feed"] a[aria-label]',"els=>els.map(e=>e.getAttribute('aria-label'))") if x and not x.startswith('Kunjungi situs')]
           pos=next((i+1 for i,x in enumerate(names[:40]) if t in (x or '').lower()),None)
           if pos is None: pos=f">{min(len(names),40)}"
           break

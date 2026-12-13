@@ -1,13 +1,35 @@
 {
- "note": "1 titik (lokasi toko), kedalaman 40",
- "res": {
-  "nail art terdekat": 13,
-  "nail art surabaya barat": 24,
-  "nail salon terdekat": 8,
-  "nail supply surabaya": 3,
-  "gel polish": 15,
-  "nail art simple": 20,
-  "nail extension": 13,
-  "manicure pedicure": 27
- }
+ "note": "lokasi toko, top40, 3x cek, link Kunjungi situs dibuang",
+ "runs": [
+  {
+   "nail art terdekat": 11,
+   "nail art surabaya barat": 18,
+   "nail salon terdekat": 34,
+   "nail supply surabaya": 2,
+   "gel polish": 14,
+   "nail art simple": 19,
+   "nail extension": 12,
+   "manicure pedicure": 24
+  },
+  {
+   "nail art terdekat": 11,
+   "nail art surabaya barat": 18,
+   "nail salon terdekat": 35,
+   "nail supply surabaya": 2,
+   "gel polish": 14,
+   "nail art simple": 19,
+   "nail extension": 12,
+   "manicure pedicure": 24
+  },
+  {
+   "nail art terdekat": 11,
+   "nail art surabaya barat": 22,
+   "nail salon terdekat": 7,
+   "nail supply surabaya": 2,
+   "gel polish": 14,
+   "nail art simple": 19,
+   "nail extension": 12,
+   "manicure pedicure": 24
+  }
+ ]
 }
