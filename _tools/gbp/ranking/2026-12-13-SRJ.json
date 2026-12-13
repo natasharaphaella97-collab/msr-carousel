@@ -1,0 +1,23 @@
+{
+ "note": "1 titik (lokasi toko), kedalaman 40",
+ "res": {
+  "toko besi surabaya": 1,
+  "toko besi terdekat": 15,
+  "toko besi": 13,
+  "toko bangunan terdekat": ">40",
+  "besi hollow": 12,
+  "pipa kotak": 9,
+  "besi siku": ">40",
+  "besi unp": ">40",
+  "besi cnp": ">29",
+  "besi wf": ">19",
+  "pipa besi": 25,
+  "pipa galvanis": 12,
+  "besi beton": 21,
+  "wiremesh": ">40",
+  "plat besi": 27,
+  "plat bordes": ">40",
+  "kawat seling": 1,
+  "expanded metal": "single:EXPANDED METAL SURABAYA"
+ }
+}

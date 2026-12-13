@@ -1,0 +1,23 @@
+{
+ "note": "1 titik (lokasi toko), kedalaman 40",
+ "res": {
+  "toko besi sidoarjo": 1,
+  "toko besi terdekat": 1,
+  "toko besi": 1,
+  "toko bangunan terdekat": ">40",
+  "besi hollow": 4,
+  "pipa kotak": 1,
+  "besi siku": ">40",
+  "besi unp": 1,
+  "besi cnp": 7,
+  "besi wf": ">34",
+  "pipa besi": 3,
+  "pipa galvanis": 5,
+  "besi beton": 8,
+  "wiremesh": ">40",
+  "plat besi": 6,
+  "plat bordes": ">40",
+  "kawat seling": ">28",
+  "expanded metal": ">11"
+ }
+}
