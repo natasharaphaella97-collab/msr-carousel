@@ -4,7 +4,7 @@
 Dipakai week7.py (BA) dan srj_w1.py (SRJ) lewat transform()."""
 import re, os, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
-BAD = {"besibeton-gudang.jpg", "hollow-ukuran.jpg", "kawatram-3.jpg", "plat-galvanis.jpg", "wf-1.jpg"}
+BAD = {"n-batoko-0.jpg", "besibeton-gudang.jpg", "hollow-ukuran.jpg", "kawatram-3.jpg", "plat-galvanis.jpg", "wf-1.jpg"}
 def _all(): return sorted(f for f in os.listdir(f"{HERE}/img") if f.endswith(".jpg") and f not in BAD)
 def cat_of(f):
     if f == "n-truk-2.jpg": return "pickup"  # pickup isi plat bordes
@@ -37,7 +37,7 @@ class Picker:
                 c = [st if x == "toko" else x for x in c]
                 return c + GEN + [st]
         return GEN
-    def pick(self, slug, used, cover=False, avoid=()):
+    def pick(self, slug, used, cover=False, avoid=(), strict=False):
         if cover:  # cover harus sesuai topik: unik dulu, kalau habis boleh ulang dari kategori utama
             cs = self.cats(slug)[:2]
             for allow_rep in (False, True):
@@ -52,6 +52,7 @@ class Picker:
                     f = min(cand, key=lambda x: (self.use[x], x)); self.use[f] += 1
                     if cover: self.covers.add(f)
                     return f
+        if strict: return None  # 13 Des: foto nggak nyambung (kawat ram di post besi beton) -> pakai latar polos
         rest = [f for c, fs in self.by.items() if c not in ("batoko", "srjtoko") for f in fs if f not in used and f not in avoid]
         f = min(rest, key=lambda x: (self.use[x], x)); self.use[f] += 1
         return f
@@ -72,11 +73,11 @@ def transform(slug, slides, picker, avoid_cover=()):
         elif "class=card" not in s and i != n - 1 and i % 3 == 2:
             new = '<div class=shC></div>'
         elif i == n - 1 or i % 3 == 1:
-            f = picker.pick(slug, used); used.add(f)
-            new = f'<div class="bg bgB" style="background-image:url({base}{f});background-position:center"></div><div class=shB></div>'
+            f = picker.pick(slug, used, strict=True); used.add(f)
+            new = f'<div class="bg bgB" style="background-image:url({base}{f});background-position:center"></div><div class=shB></div>' if f else '<div class=shC></div>'
         else:
-            f = picker.pick(slug, used); used.add(f)
-            new = f'<div class=bg style="background-image:url({base}{f});background-position:center"></div><div class=sh></div>'
+            f = picker.pick(slug, used, strict=True); used.add(f)
+            new = f'<div class=bg style="background-image:url({base}{f});background-position:center"></div><div class=sh></div>' if f else '<div class=shC></div>'
         out.append(s[:m.start()] + new + s[m.end():])
     return out
 def cover_of(slides):
