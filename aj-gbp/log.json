@@ -1,11 +1,11 @@
 {
  "_status": {
-  "tanggal_run": "2026-12-10",
+  "tanggal_run": "2026-12-14",
   "jadwal_penuh_sampai": "2026-12-24",
   "foto_asli_belum_dipakai": 0,
   "sedang_ngulang": true,
   "error": null,
-  "catatan": "Run 10 Des: jadwal GBP cuma sampai 14 Des, diisi 15-24 Des (20 post) pakai ulang foto asli 2026-11 yang paling lama tidak dipakai, teks publication baru. Semua 20 foto asli sudah terpakai; aj-gbp/2026-12/ isinya kartu teks (tidak dipakai lagi). Butuh foto asli baru dari toko."
+  "catatan": "Run 14 Des: jadwal GBP terisi 14-24 Des (10 hari ke depan, >=7), tiap hari 1 publication 10:00 + 1 photo 10:05, selang-seling biasa/nomor resmi benar. Tidak perlu isi. Belum ada foto baru di aj-gbp/inbox/."
  },
  "_catatan": "log dibangun 2026-12-10 dari getScheduledPosts (cocok mediaAltText). 5-6 Des = kartu, bukan foto asli.",
  "entries": [
