@@ -33,3 +33,5 @@ ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg fot
 - LOGO auto (8 Des): covers.py logo_for() cek terang/gelap area logo. Foto gelap -> logo tanpa kotak putih (LOGO_CLEAN), foto terang -> logo kotak putih. Cukup pakai logo=True.
 
 - unsplash_1787030186330 (paspor Indonesia di bandara) & unsplash_1592890288564 (tangan pegang HP): Unsplash gratis, 15 Des 2026. gen18.py: helper kartu(), biaya(), sms().
+
+- unsplash_1602007503586 (koin yen di telapak tangan) & unsplash_1608060146923 (dua orang ngobrol di izakaya malam, portrait): Unsplash gratis, 16 Des 2026. gen19.py: helper slip() mock slip gaji sebelum/sesudah, maksud() bilang vs maksud.
