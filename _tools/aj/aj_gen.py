@@ -70,7 +70,7 @@ slides = [
 INFO = '''<div class="info"><div class="ph">08976849715 | 081938889094</div><div>Raya Kali Rungkut No. 19, Surabaya</div><div class="sp">Shopee: abadijaya89</div></div>'''
 
 TT = H > 1400                       # TikTok layout: safe zone (search bar atas, avatar/caption bawah, tombol kanan)
-TOP = 420 if TT else 165
+TOP = 434 if TT else 165
 BOT = 365 if TT else 300
 
 # background pattern: faint white outline icons (bolt, gear, plug, bulb)
@@ -116,6 +116,12 @@ body{{width:1080px;height:{H}px;overflow:hidden;background:{Y};font-family:Monts
 h1{{font-family:Anton;font-weight:400;line-height:1.02;text-transform:uppercase;width:{820 if TT else 900}px}}
 h1 y{{color:{B}}}
 .line{{width:520px;height:6px;background:{N};margin:{'20px 0 18px' if TT else '32px 0 30px'};border-radius:3px;flex:none}}
+.foto{{flex:1 1 0;min-height:150px;max-height:{330 if TT else 430}px;width:{820 if TT else 952}px;border-radius:22px;border:8px solid #fff;background-size:cover;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-bottom:{18 if TT else 28}px}}
+.lf{{margin:{'12px 0 12px' if TT else '22px 0 20px'}}}
+.foto + .label{{position:relative;margin-top:-{58 if TT else 72}px;margin-left:22px;margin-bottom:{16 if TT else 22}px}}
+.foto ~ .body{{margin-top:{10 if TT else 18}px}}
+.foto ~ .box{{margin-top:{14 if TT else 24}px}}
+.foto ~ .label,.foto ~ h1,.foto ~ .body,.foto ~ .box{{flex:none}}
 .body{{font-size:{40 if TT else 44}px;font-weight:700;line-height:1.3;width:640px}}
 .body b{{color:{B};font-weight:900}}
 .box{{margin-top:{22 if TT else 36}px;background:{N};padding:{'18px 24px' if TT else '26px 30px'};font-size:{38 if TT else 46}px;font-weight:800;line-height:1.3;color:{Y};width:640px;border-radius:8px}}
@@ -140,18 +146,25 @@ h1 y{{color:{B}}}
 .info .row span{{display:flex;align-items:center;gap:12px}}
 '''
 
+def foto(s):
+    # foto asli barang (JSON: "foto": "foto/x.jpg", opsional "pos": "50% 40%"); tinggi menyesuaikan sisa ruang
+    b = base64.b64encode(open(s['foto'],'rb').read()).decode()
+    return f'<div class="foto" style="background-image:url(data:image/jpeg;base64,{b});background-position:{s.get("pos","50% 50%")}"></div>'
+
 def html(s):
     c = f'<div class="bg"></div>{pat()}<svg class="bigbolt" viewBox="0 0 300 460"><path d="M150 0 L20 260 H130 L70 460 L290 170 H170 L250 0Z" fill="#3a3a3a"/></svg><div class="logo"><img src="data:image/png;base64,{logo}">ABADI <span>JAYA 89</span></div>'
     wrap_style = ''
     if s.get('ic2'):   # last slide: leave room for info box
         wrap_style = ''
     c += f'<div class="wrap"{wrap_style}>'
+    if s.get('foto'): c += foto(s)
     if s.get('label'): c += f'<div class="label">{s["label"]}</div>'
     hs = (132 if len(s['h'])<=48 else 116) if s.get('cover') else (96 if s.get('ic2') else (104 if len(s['h']) > 40 else 128))
     if s.get('hook2'): hs = 104   # slide 2 = hook kedua, senada cover
     if TT: hs = int(hs*(0.82 if (s.get('cover') or s.get('hook2')) else 0.78))
+    if s.get('foto') and not (s.get('cover') or s.get('hook2')): hs = int(hs*0.84)
     wd = 'width:780px;' if (s.get('cover') or s.get('hook2')) else ''
-    c += f'<h1 style="font-size:{hs}px;{wd}">{s["h"]}</h1><div class="line"></div>'
+    c += f'<h1 style="font-size:{hs}px;{wd}">{s["h"]}</h1>'+('' if s.get('foto') and not s.get('cover') else f'<div class="line{" lf" if s.get("foto") else ""}"></div>')
     if s.get('body'): c += f'<div class="body">{s["body"]}</div>'
     if s.get('listtitle'): c += f'<div class="lt">{s["listtitle"]}</div>'
     if s.get('list'): c += '<div class="list">' + ''.join(f'<div>{x}</div>' for x in s['list']) + '</div>'
@@ -183,6 +196,9 @@ async def main():
         pg = await b.new_page(viewport={'width': 1080, 'height': H})
         for s in slides:
             await pg.set_content(html(s)); await pg.wait_for_timeout(300)
+            m = await pg.evaluate('''()=>{const w=document.querySelector('.wrap'),r=w.getBoundingClientRect(),k=[...w.children].map(e=>e.getBoundingClientRect());const f=w.querySelector('.foto');return [Math.round(Math.min(...k.map(x=>x.top))-r.top),Math.round(r.bottom-Math.max(...k.map(x=>x.bottom))),f?Math.round(f.getBoundingClientRect().height):0]}''')
+            if m[0] < -1 or m[1] < -1: print('OVERFLOW', sys.argv[2:3], H, s['n'], m)
+            if m[2] and m[2] < 200: print('foto kecil', sys.argv[2:3], H, s['n'], m)
             await pg.screenshot(path=f'{OUT}/s{s["n"]}.png')
         await b.close()
 asyncio.run(main())
