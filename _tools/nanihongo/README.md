@@ -35,3 +35,5 @@ ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg fot
 - unsplash_1787030186330 (paspor Indonesia di bandara) & unsplash_1592890288564 (tangan pegang HP): Unsplash gratis, 15 Des 2026. gen18.py: helper kartu(), biaya(), sms().
 
 - unsplash_1602007503586 (koin yen di telapak tangan) & unsplash_1608060146923 (dua orang ngobrol di izakaya malam, portrait): Unsplash gratis, 16 Des 2026. gen19.py: helper slip() mock slip gaji sebelum/sesudah, maksud() bilang vs maksud.
+
+- unsplash_1760365366785 (orang naik sepeda di Osaka, landscape) & unsplash_1748582903405 (dua orang dari belakang antre di kafe Jepang, portrait): Unsplash gratis, 17 Des 2026. gen20.py: helper tiket() mock 青切符, denda() daftar nominal + batang, duakotak(), rumus() alur 3 langkah, tanya() pertanyaan + 2 jawaban.
