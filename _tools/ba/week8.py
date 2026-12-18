@@ -248,12 +248,86 @@ ig("2026-12-27", "hitung-teralis-jendela", "PANDUAN HITUNG", [
    "#teralissidoarjo #hollowsurabaya #tokobesisidoarjo", "Toko besi Sidoarjo")
 
 # ================= SRJ (adaptasi, topik beda dari BA hari yang sama) =================
+# ===== 18 Des: Nana "jangan cuma tebak2an, aku bosen" -> 7 post tebak diganti format lain =====
+DROP = {"ba-2026-12-21-tebak-berat-hollow-2x4", "ba-2026-12-23-tebak-berat-pipa", "ba-2026-12-24-tebak-siku-50",
+        "ba-2026-12-27-tebak-bordes-tangga", "ba-2026-12-27-tebak-as", "ba-2026-12-26-tebak-d13"}
+P[:] = [p for p in P if p["slug"] not in DROP]
+def icon(label, svg_body, h=150):
+    return f'<svg width="150" height="{h}" viewBox="0 0 150 {h}">{svg_body}</svg>'
+
+post("2026-12-21", "18:30", "tt", "checklist-pagar-hollow", [
+    pg(PH, f"{tag('CHECKLIST')}<h1>Belanja bahan pagar hollow? <span class=y>Simpan checklist ini</span></h1><p>Biar nggak bolak-balik ke toko.</p>"),
+    hook2(PH, "SERING KELUPAAN", "Hollow udah dibeli, <span class=y>rodanya lupa</span>", "Pagar nggak bisa dipasang, tukang nganggur."),
+    pg(PH, f"{tag('RANGKA & ISI')}<h2>Bagian 1</h2>" + lis(["Hollow rangka (misal 4x4 / 4x6)", "Hollow jeruji (misal 2x4 / 4x4)", "Plat strip buat penguat & dudukan"])),
+    pg(PH, f"{tag('GERAK & KUNCI')}<h2>Bagian 2</h2>" + lis(["Pagar geser: rel + roda. Pagar buka: engsel", "Grendel / tempat gembok"])),
+    pg(PH, f"{tag('FINISHING')}<h2>Bagian 3</h2>" + lis(["Cat dasar anti karat + cat warna", "Dynabolt / angkur buat tiang ke beton"]) + "<p class=s>Ukuran & jumlah ikuti tukangmu.</p>"),
+    cta(PH, "Yang paling sering <span class=y>kamu lupa?</span>", "Tulis nomornya di komen"),
+], "Checklist belanja bahan pagar hollow:\n1. Hollow rangka\n2. Hollow jeruji\n3. Plat strip penguat & dudukan\n4. Rel + roda (geser) atau engsel (buka)\n5. Grendel / tempat gembok\n6. Cat dasar anti karat + cat warna\n7. Dynabolt / angkur\n\nUkuran & jumlah ikuti tukangmu. Simpan biar nggak lupa.\n\nYang paling sering kamu lupa? 👇",
+    "#pagarbesisidoarjo #hollowsidoarjo #tokobesisurabaya", "Jual hollow galvanis Sidoarjo", "Checklist belanja bahan pagar hollow")
+
+post("2026-12-23", "18:30", "tt", "kenalan-fitting-pipa", [
+    pg(PH, f"{tag('KENALAN')}<h1>Elbow, tee, sock, dop: <span class=y>kenalan sama sambungan pipa</span></h1><p>Biar nggak salah sebut pas beli.</p>"),
+    hook2(PH, "SALAH BELI", "Butuh belokan, <span class=y>yang dibeli malah cabang</span>", "Bentuknya mirip-mirip, fungsinya beda."),
+    dgs("BENTUKNYA", "4 sambungan <span class=y>paling sering</span>", '<svg width="860" height="440" viewBox="0 0 860 440" style="font-family:Inter;font-weight:800">'
+        '<path d="M60 60 H150 V190" stroke="#fff" stroke-width="34" fill="none"/><text x="110" y="260" fill="#FFC72C" font-size="40" text-anchor="middle">ELBOW</text>'
+        '<path d="M250 80 H430 M340 80 V200" stroke="#fff" stroke-width="34" fill="none"/><text x="340" y="260" fill="#FFC72C" font-size="40" text-anchor="middle">TEE</text>'
+        '<path d="M520 120 H700" stroke="#fff" stroke-width="44" fill="none"/><path d="M520 120 H600" stroke="var(--solid)" stroke-width="20"/><text x="610" y="260" fill="#FFC72C" font-size="40" text-anchor="middle">SOCK</text>'
+        '<rect x="760" y="80" width="60" height="90" rx="12" fill="#fff"/><text x="790" y="260" fill="#FFC72C" font-size="40" text-anchor="middle">DOP</text>'
+        '<text x="430" y="360" fill="#fff" font-size="34" text-anchor="middle">belok · cabang · sambung lurus · tutup ujung</text></svg>'),
+    pg(PH, f"{tag('FUNGSINYA')}<h2>Pakai yang <span class=y>mana?</span></h2>" + rows([("Elbow / knee", "belok 90°"), ("Tee", "cabang jadi 3"), ("Sock", "sambung lurus"), ("Dop", "tutup ujung"), ("Reducer", "beda ukuran")])),
+    pg(PH, f"{tag('PAS BELI')}<h2>Sebut <span class=y>ukuran & jenisnya</span></h2><p>Misal \"elbow 1 inch drat\". Ukurannya ikut pipanya.</p>"),
+    cta(PH, "Kamu dulu nyebutnya <span class=y>apa?</span>", "Knee, elbow, atau L?"),
+], "Kenalan sama sambungan pipa:\n• Elbow / knee: belok 90°\n• Tee: cabang jadi 3\n• Sock: sambung lurus\n• Dop: tutup ujung\n• Reducer: sambung beda ukuran\n\nPas beli, sebut ukuran & jenisnya, misal \"elbow 1 inch drat\".\n\nKamu dulu nyebutnya apa? 👇",
+    "#pipagalvanissidoarjo #pipabesisurabaya #tokobesisidoarjo", "Distributor besi Sidoarjo", "Kenalan sama sambungan pipa")
+
+post("2026-12-24", "18:30", "tt", "kegunaan-siku", [
+    pg(PH, f"{tag('LIST')}<h1>5 kegunaan besi siku yang <span class=y>jarang kepikiran</span></h1><p>Bukan cuma buat rak.</p>"),
+    hook2(PH, "ADA SISA SIKU?", "Jangan dibuang, <span class=y>banyak yang bisa dibikin</span>", "Ini 5 yang paling sering dipakai."),
+    dgs("BENTUKNYA", "Profil huruf <span class=y>L</span>", dg.siku()),
+    pg(PH, f"{tag('BAGIAN 1')}<h2>Di rumah</h2>" + lis(["Dudukan AC outdoor", "Rangka meja / kaki meja kerja", "Penguat sudut pintu & kusen"])),
+    pg(PH, f"{tag('BAGIAN 2')}<h2>Di gudang & toko</h2>" + lis(["Rak barang (siku biasa dilas atau siku lubang dibaut)", "Rangka dudukan tandon kecil"]) + "<p class=s>Ukuran & tebal sesuaikan beban, ikuti tukangmu.</p>"),
+    cta(PH, "Kamu pernah pakai siku <span class=y>buat apa?</span>", "Tulis di komen"),
+], "5 kegunaan besi siku yang jarang kepikiran:\n1. Dudukan AC outdoor\n2. Rangka / kaki meja\n3. Penguat sudut pintu & kusen\n4. Rak barang (dilas atau siku lubang)\n5. Rangka dudukan tandon kecil\n\nUkuran & tebal sesuaikan beban, ikuti tukangmu.\n\nKamu pernah pakai siku buat apa? 👇",
+    "#besisikusidoarjo #rakbesisurabaya #tokobesisidoarjo", "Distributor besi Sidoarjo", "5 kegunaan besi siku yang jarang kepikiran")
+
+post("2026-12-27", "10:00", "tt", "kegunaan-as", [
+    pg(PH, f"{tag('KENALAN')}<h1>Besi as itu <span class=y>buat apa sih?</span></h1><p>Batang bulat pejal, sering dicari bengkel.</p>"),
+    hook2(PH, "BUKAN BESI BETON", "Sama-sama bulat, <span class=y>beda jauh fungsinya</span>", "Besi beton buat dicor, as buat dibubut & jadi poros."),
+    dgs("PENAMPANGNYA", "Pejal, <span class=y>nggak berongga</span>", dg.as_bulat(), "Polos, tanpa ulir."),
+    pg(PH, f"{tag('DIPAKAI BUAT')}<h2>4 yang paling umum</h2>" + lis(["Poros / as roda", "Pin engsel pintu berat", "Dibubut jadi baut atau part custom", "Tiang kecil & hiasan pagar"])),
+    pg(PH, f"{tag('PAS BELI')}<h2>Sebut <span class=y>diameter & panjang</span></h2><p>Misal \"as 25 mm, 1 meter\". As 25 mm beratnya ±3,9 kg per meter.</p>"),
+    cta(PH, "Kamu tim bengkel <span class=y>atau proyek?</span>", "Tulis di komen"),
+], "Besi as itu buat apa?\n\nBatang bulat pejal, polos tanpa ulir. Beda sama besi beton yang buat dicor.\nUmum dipakai buat: poros / as roda, pin engsel pintu berat, dibubut jadi baut atau part custom, tiang kecil & hiasan pagar.\nPas beli sebut diameter & panjang (as 25 mm ±3,9 kg per meter).\n\nKamu tim bengkel atau proyek? 👇",
+    "#besiassidoarjo #bengkellassurabaya #tokobesisidoarjo", "Distributor besi Sidoarjo", "Besi as itu buat apa sih?")
+
+post("2026-12-27", "18:30", "tt", "checklist-tangga-besi", [
+    pg(PH, f"{tag('CHECKLIST')}<h1>Mau bikin tangga besi? <span class=y>Ini daftar belanjanya</span></h1><p>Simpan dulu, kasih ke tukang.</p>"),
+    hook2(PH, "SEBELUM TUKANG DATANG", "Bahan kurang 1, <span class=y>tangga nggak jadi-jadi</span>", "6 bahan yang hampir selalu dibutuhkan."),
+    pg(PH, f"{tag('STRUKTUR')}<h2>Bagian 1</h2>" + lis(["Ibu tangga: CNP / UNP / hollow besar", "Dudukan anak tangga: siku", "Angkur / dynabolt ke lantai & dak"])),
+    dgs("ANAK TANGGA", "Plat bordes: <span class=y>1 lembar = 9 anak tangga</span>", dg.bordes_lembar(), "Contoh ukuran anak tangga 25 × 90 cm."),
+    pg(PH, f"{tag('PEGANGAN & FINISHING')}<h2>Bagian 2</h2>" + lis(["Railing: pipa atau hollow", "Plat bordes buat anak tangga", "Cat dasar anti karat + cat warna"]) + "<p class=s>Ukuran ikuti tukang / perencana.</p>"),
+    cta(PH, "Tanggamu <span class=y>lurus atau putar?</span>", "Tulis di komen"),
+], "Daftar belanja bikin tangga besi:\n1. Ibu tangga: CNP / UNP / hollow besar\n2. Dudukan anak tangga: siku\n3. Angkur / dynabolt\n4. Railing: pipa atau hollow\n5. Plat bordes anak tangga (contoh: 1 lembar 4x8 kaki = 9 anak tangga 25 × 90 cm)\n6. Cat dasar anti karat + cat warna\n\nUkuran ikuti tukang / perencana.\n\nTanggamu lurus atau putar? 👇",
+    "#tanggabesisidoarjo #platbordessurabaya #tokobesisidoarjo", "Toko besi Taman Sidoarjo", "Daftar belanja bikin tangga besi")
+
+ig("2026-12-26", "ukuran-besi-beton-buat-apa", "PANDUAN UKURAN", [
+    pg(PH, f"{tag(COVER)}<h1>Besi 8, 10, 12, 16: <span class=y>umumnya buat apa?</span></h1><p>Gambaran umum biar nggak bingung pas lihat nota.</p>"),
+    hook2(PH, "LIHAT DAFTAR BAHAN", "Isinya angka semua, <span class=y>bingung bacanya?</span>", "Ini gambaran umum tiap ukuran."),
+    pg(PH, f"{tag('UMUMNYA')}<h2>Ukuran & <span class=y>pemakaiannya</span></h2>" + rows([("Besi 8", "begel / sengkang"), ("Besi 10", "kolom praktis, sloof rumah"), ("Besi 12–13", "kolom & balok"), ("Besi 16 ke atas", "struktur besar")]) + "<p class=s>Gambaran umum. Yang menentukan gambar kerja/perencana.</p>"),
+    dgs("CONTOHNYA", "Kolom praktis: <span class=y>besi 10 + begel 8</span>", dg.kolom()),
+    pg(PH, f"{tag('BERATNYA')}<h2>Per batang <span class=y>12 m</span></h2>" + rows([("Besi 8", "±4,7 kg"), ("Besi 10", "±7,4 kg"), ("Besi 12", "±10,7 kg"), ("Besi 16", "±19 kg")])),
+    cta(PH, "Rumahmu pakai <span class=y>besi berapa?</span>", "Tulis di komen"),
+], "Besi 8, 10, 12, 16 umumnya buat apa?\n\nBesi 8: begel / sengkang\nBesi 10: kolom praktis, sloof rumah\nBesi 12–13: kolom & balok\nBesi 16 ke atas: struktur besar\n\nGambaran umum, yang menentukan gambar kerja/perencana.\n\nRumahmu pakai besi berapa?",
+   "#besibetonsidoarjo #bangunrumahsurabaya #tokobesisidoarjo", "Jual besi beton Sidoarjo")
+V.SLUGCAT[:0] = [("checklist-pagar", ["hollow"]), ("fitting-pipa", ["rak", "truk"]), ("kegunaan-siku", ["sikulubang"]), ("kegunaan-as", ["rak", "truk"]),
+                 ("checklist-tangga", ["plat", "unp"]), ("ukuran-besi-beton", ["rak", "truk"])]
+
 SRJPLAN = [("2026-12-21", "ba-2026-12-22-kesalahan-wf-tidur", "KESALAHAN TUKANG", "Jual besi WF Surabaya", "wf"),
            ("2026-12-22", "ba-2026-12-21-ketuker-pipa-hollow-as", None, "Toko besi Surabaya", "pipa"),
            ("2026-12-23", "ba-2026-12-24-cek-cnp", "PANDUAN CEK", "Toko besi Rungkut Surabaya", "cnp"),
            ("2026-12-24", "ba-2026-12-21-panduan-kolom-praktis", "PANDUAN HITUNG", "Jual besi beton Surabaya", "beton"),
            ("2026-12-25", "ba-2026-12-22-kaprah-plat-12-15", "SALAH KAPRAH", "Distributor besi Surabaya", "plat"),
-           ("2026-12-26", "ba-2026-12-24-tebak-siku-50", "TEBAK BERAT", "Toko besi Surabaya", "siku"),
+           ("2026-12-26", "ba-2026-12-24-kegunaan-siku", None, "Toko besi Surabaya", "siku"),
            ("2026-12-27", "ba-2026-12-22-panduan-rangka-atap", None, "Toko besi Rungkut Surabaya", "baja")]
 
 BAALT = ["toko besi Sidoarjo", "toko besi Taman Sidoarjo", "distributor besi Sidoarjo", "toko besi terdekat Sidoarjo", "toko besi dekat Surabaya", "jual besi Sidoarjo"]
