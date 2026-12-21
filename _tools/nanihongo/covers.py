@@ -69,6 +69,16 @@ def kanji(k, romaji, arti, hook, photo=None):
 <div style='font-weight:900;font-size:76px;margin-top:10px'>{arti}</div>
 <div style='display:inline-block;margin-top:40px;background:{NAVY};color:#fff;font-weight:700;font-size:38px;padding:14px 30px;border-radius:14px'>{hook}</div></div></body>"""
 
+def panas(photo, label, top, big, bottom, tint=.38, pos="50% 50%"):
+    """F. BERITA PANAS (gaya Nana 13 Des: judul raksasa + stiker merah miring). Foto biru navy tipis biar kejadiannya kelihatan."""
+    W="font-weight:900;color:#fff;letter-spacing:-3px;text-transform:uppercase;text-shadow:0 6px 30px rgba(10,14,30,.55)"
+    return f"""<body><img class=full src='{_img(photo)}' style='object-position:{pos};filter:saturate(.8) contrast(1.05)'>
+<div style='position:absolute;inset:0;background:rgba(27,35,64,{tint})'></div><div style='position:absolute;left:50px;right:50px;top:50%;transform:translateY(-50%);text-align:center'>
+<div style='display:inline-block;background:{RED};color:#fff;font-weight:900;font-size:50px;padding:12px 34px;border-radius:12px;transform:rotate(-5deg);box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:44px'>{label}</div>
+<div style='{W};font-size:96px;line-height:1'>{top}</div>
+<div style='{W};font-size:236px;line-height:.98;letter-spacing:-9px'>{big}</div>
+<div style='display:inline-block;background:#fff;color:{NAVY};border-radius:18px;padding:14px 32px;margin-top:34px;font-weight:800;font-size:48px;line-height:1.2'>{bottom}</div></div></body>"""
+
 async def render(slides, out):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
