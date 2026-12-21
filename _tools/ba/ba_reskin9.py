@@ -1,0 +1,21 @@
+import json
+from playwright.sync_api import sync_playwright
+import week9 as A, hap as H, variety as V, week7 as W, ba_skin as K
+P = [p for p in A.P if p["net"] == "ig" and p["date"] != "2026-12-30"] + [p for p in H.P if p["net"] == "ig"]
+P.sort(key=lambda p: p["date"])
+pk = V.Picker("ba"); out = []
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1350})
+    for k, p in enumerate(P):
+        skin = K.ROT[k % len(K.ROT)]
+        slides = V.transform(p["slug"], p["slides"], pk)
+        wm = W.WM[(k + 3) % len(W.WM)]; d = W.REPO / p["slug"]; d.mkdir(exist_ok=True)
+        for i, body in enumerate(slides, 1):
+            body = body.replace(W.COVER, "TOKO BESI BINTANG ABADI")
+            f = W.T / "_rb.html"
+            f.write_text(f"<html><head><style>{W.CSS}{V.CSS}body{{--solid:#0B1638}}{K.SKINS[skin]}</style></head><body style='--h:1350px'>{body}<div class=wm>{wm}</div></body></html>")
+            pg.goto(f"file://{f}"); pg.wait_for_timeout(150)
+            pg.screenshot(path=str(d / f"v2-{i}.jpg"), type="jpeg", quality=92)
+        out.append(dict(date=p["date"], slug=p["slug"], n=len(slides), skin=skin)); print(p["date"], skin, p["slug"], len(slides))
+    b.close()
+json.dump(out, open(W.T / "ba_reskin9.json", "w"), indent=1)
