@@ -43,3 +43,5 @@ ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg fot
 - unsplash_1769251846390 (apartemen Sapporo senja, portrait, bagus buat sticker) & unsplash_1562774555 (kartu SIM + tray di samping HP, landscape): Unsplash gratis, 19 Des 2026. gen22.py: helper kalender() mock kalender 1 bulan, hari pindah & batas dilingkari.
 
 - unsplash_1707480085924 (jalan Tokyo pas salju turun, malam, landscape, bagus) & unsplash_1698047681432 (tangan pegang CV di meja wawancara, landscape; ada nama contoh jadi di-blur): Unsplash gratis, 21 Des 2026. covers.py: panas() cover BERITA PANAS (judul raksasa + stiker merah miring). gen24.py: helper saljubar() batang cm, tempat() 4 kartu lokasi, isian() template kalimat dengan kotak kosong.
+
+- unsplash_1761330440311 (ruang tamu modern + AC dinding, portrait, terang): Unsplash gratis, 22 Des 2026. gen25.py: helper remote() mock remote AC (tombol kanji + romaji + arti).
