@@ -45,3 +45,5 @@ ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg fot
 - unsplash_1707480085924 (jalan Tokyo pas salju turun, malam, landscape, bagus) & unsplash_1698047681432 (tangan pegang CV di meja wawancara, landscape; ada nama contoh jadi di-blur): Unsplash gratis, 21 Des 2026. covers.py: panas() cover BERITA PANAS (judul raksasa + stiker merah miring). gen24.py: helper saljubar() batang cm, tempat() 4 kartu lokasi, isian() template kalimat dengan kotak kosong.
 
 - unsplash_1761330440311 (ruang tamu modern + AC dinding, portrait, terang): Unsplash gratis, 22 Des 2026. gen25.py: helper remote() mock remote AC (tombol kanji + romaji + arti).
+
+- unsplash_1527456272 (telapak tangan diplester, latar gelap, portrait), unsplash_1764069138714 (Dotonbori Osaka malam, portrait), unsplash_1569508926450 (tangan lansia hitam-putih, portrait), unsplash_1709455645966 (ambulans Tokyo 東京消防庁 di Shinjuku malam, landscape): Unsplash gratis, 25 Des 2026. gen27.py: helper logat() BUKU vs OSAKA, telepon() mock panggilan 119.
