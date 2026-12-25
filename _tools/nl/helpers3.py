@@ -182,3 +182,95 @@ PALETTE = {
  'sage':   dict(bg='#E2E8D5', ink='#26301C', acc='#5B6F3A'),
  'peach':  dict(bg='#FFDCC8', ink='#3B1F12', acc='#D9502A'),
 }
+
+# ===== komponen baru posts22 (25 Des): papan skor, kalender, kalkulator, kartu tarot, papan menu =====
+def scoreboard(title, rows, bg, ink, acc, foot=None):
+    """Papan skor stadion: tiap baris = nama + 2 kolom angka LED (menit tambahan | tambah Rp)."""
+    def f(h):
+        rs = "".join(f"<div style='display:flex;align-items:center;gap:18px;padding:16px 0;border-top:3px solid #2E2E2E'>"
+                     f"<div style='flex:1;font-family:Mono;font-size:36px;color:#F4F4F4;line-height:1.15'>{a}</div>"
+                     f"<div style='width:150px;text-align:right;font-family:Anton;font-size:60px;color:#FFB020'>{b}</div>"
+                     f"<div style='width:200px;text-align:right;font-family:Anton;font-size:60px;color:{acc}'>{c}</div></div>" for a, b, c in rows)
+        ft = f"<div style='font-family:Caveat;font-weight:700;font-size:56px;color:{ink};margin-top:30px;line-height:1.05'>{foot}</div>" if foot else ''
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.05)}px'><div style='font-weight:900;font-size:70px;line-height:1.05;letter-spacing:-2px;color:{ink}'>{title}</div>"
+                f"<div style='margin-top:30px;background:#111;border:10px solid #3A3A3A;border-radius:24px;padding:24px 30px;box-shadow:0 24px 50px rgba(0,0,0,.35)'>"
+                f"<div style='display:flex;gap:18px;font-family:Mono;font-size:28px;color:#9A9A9A;padding-bottom:10px'><div style='flex:1'>TREN</div><div style='width:150px;text-align:right'>+MENIT</div><div style='width:200px;text-align:right'>+RUPIAH</div></div>{rs}</div>{ft}</div>")
+    return f
+
+def calendar_page(month, day, weekday, lines, bg, ink, acc, title=None, ring='#9A9A9A'):
+    """Kalender meja sobek: ring di atas, bulan merah, tanggal raksasa, catatan tulisan tangan di bawah."""
+    def f(h):
+        ls = "".join(f"<div style='font-family:Caveat;font-weight:700;font-size:54px;line-height:1.1;color:#2A2118'>{l}</div>" for l in lines)
+        rings = "".join(f"<div style='width:26px;height:64px;border-radius:13px;background:{ring};box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)'></div>" for _ in range(6))
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                + (f"<div style='{PAD};top:{int(h*.04)}px'><div style='font-weight:900;font-size:72px;line-height:1.04;letter-spacing:-2px;color:{ink}'>{title}</div></div>" if title else '')
+                + f"<div style='{PAD};top:{int(h*.04)+(190 if title else 40)}px;transform:rotate(-2deg)'>"
+                f"<div style='display:flex;justify-content:space-around;margin-bottom:-34px;position:relative;z-index:2'>{rings}</div>"
+                f"<div style='background:#FFFDF7;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.28)'>"
+                f"<div style='background:{acc};color:#fff;text-align:center;font-family:Anton;font-size:64px;letter-spacing:6px;padding:40px 0 10px'>{month}</div>"
+                f"<div style='text-align:center;font-family:Anton;font-size:260px;line-height:1;color:#1D1B18;margin-top:10px'>{day}</div>"
+                f"<div style='text-align:center;font-family:Mono;font-size:34px;color:#1D1B18;letter-spacing:4px'>{weekday}</div>"
+                f"<div style='border-top:3px dashed #D8CFBF;margin:24px 40px 0;padding:18px 0 30px'>{ls}</div></div></div>")
+    return f
+
+def calculator(title, expr, result, note, bg, ink, acc):
+    """Kalkulator HP/meja: layar LCD berisi rumus + hasil raksasa, tombol di bawah (dekorasi)."""
+    def f(h):
+        keys = "".join(f"<div style='height:96px;border-radius:24px;background:{'#FF9F0A' if k in '÷×−+=' else '#3A3A3C' if k.isdigit() or k in ',.' else '#A5A5A5'};color:{'#111' if k in 'AC±%' else '#fff'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:44px'>{k}</div>"
+                       for k in ['AC','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+'])
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.04)}px'><div style='font-weight:900;font-size:70px;line-height:1.05;letter-spacing:-2px;color:{ink}'>{title}</div>"
+                f"<div style='margin-top:30px;background:#1C1C1E;border-radius:56px;padding:40px 36px 36px;box-shadow:0 26px 60px rgba(0,0,0,.35);transform:rotate(1.5deg)'>"
+                f"<div style='text-align:right;font-family:MonoR;font-size:38px;color:#A5A5A5;line-height:1.3'>{expr}</div>"
+                f"<div style='text-align:right;font-weight:300;font-size:150px;line-height:1.05;color:#fff;letter-spacing:-4px;white-space:nowrap'>{result}</div>"
+                f"<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px'>{keys}</div></div>"
+                f"<div style='font-family:Caveat;font-weight:700;font-size:58px;color:{ink};margin-top:30px;line-height:1.05'>{note}</div></div>")
+    return f
+
+def tarot_cards(title, cards, total, bg, ink, acc):
+    """3 kartu tarot 'ramalan studio': tiap kartu angka romawi, simbol, nama, efek Rp."""
+    def card(i, c, rot):
+        num, sym, name, rp = c
+        return (f"<div style='width:250px;background:#1D1630;border:6px solid #E8C877;border-radius:22px;padding:18px 16px 22px;color:#F6E7B8;text-align:center;transform:rotate({rot}deg);box-shadow:0 20px 40px rgba(0,0,0,.35)'>"
+                f"<div style='font-family:Serif;font-size:40px'>{num}</div>"
+                f"<div style='font-size:110px;line-height:1.2;margin:4px 0'>{sym}</div>"
+                f"<div style='font-family:Serif;font-size:36px;line-height:1.05;min-height:76px'>{name}</div>"
+                f"<div style='margin-top:12px;background:#E8C877;color:#1D1630;border-radius:12px;font-family:Anton;font-size:44px;padding:6px 4px'>{rp}</div></div>")
+    def f(h):
+        cs = "".join(card(i, c, r) for i, (c, r) in enumerate(zip(cards, (-6, 0, 6))))
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.05)}px'><div style='font-family:SerifI;font-size:84px;line-height:1;color:{ink}'>{title}</div>"
+                f"<div style='display:flex;gap:22px;margin-top:50px'>{cs}</div>"
+                f"<div style='display:inline-block;margin-top:46px;background:{acc};color:#fff;font-family:Anton;font-size:66px;padding:8px 30px;transform:rotate(-2deg)'>{total}</div></div>")
+    return f
+
+def menu_board(title, items, note, bg, ink, chalk='#2B3A32'):
+    """Papan menu kapur (gaya kafe): nama menu kiri, harga kanan dengan titik-titik, 1 item dilingkari 'paling laku'."""
+    def f(h):
+        rs = ""
+        for name, desc, price, star in items:
+            circ = "border:5px solid #FFE27A;border-radius:60px;padding:6px 20px;margin:-6px -20px" if star else ""
+            badge = "<div style='font-family:Caveat;font-weight:700;font-size:44px;color:#FFE27A;margin-top:4px'>← paling sering dipilih</div>" if star else ""
+            rs += (f"<div style='margin-top:30px'><div style='display:flex;align-items:baseline;gap:14px;{circ}'>"
+                   f"<span style='font-family:Caveat;font-weight:700;font-size:64px;color:#F4F1E8'>{name}</span>"
+                   f"<span style='flex:1;border-bottom:5px dotted rgba(244,241,232,.5);transform:translateY(-12px)'></span>"
+                   f"<span style='font-family:Caveat;font-weight:700;font-size:64px;color:#F4F1E8;white-space:nowrap'>{price}</span></div>"
+                   f"<div style='font-family:MonoR;font-size:30px;color:#CFCAB9'>{desc}</div>{badge}</div>")
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.04)}px;background:{chalk};border:18px solid #8A5A35;border-radius:20px;padding:40px 44px 46px;box-shadow:0 24px 50px rgba(0,0,0,.35)'>"
+                f"<div style='font-family:Caveat;font-weight:700;font-size:84px;color:#F4F1E8;text-align:center;line-height:1'>{title}</div>{rs}</div>"
+                f"<div style='{PAD};top:{int(h*.04)+800}px;font-family:Caveat;font-weight:700;font-size:56px;color:{ink};line-height:1.05'>{note}</div>")
+    return f
+
+PALETTE.update({
+ 'plaid':  dict(bg='#2D5A3D', ink='#FFFFFF', acc='#FFC6D9'),
+ 'jan':    dict(bg='#F3EBDD', ink='#2A2118', acc='#D7263D'),
+ 'slate':  dict(bg='#DDE3EA', ink='#1B2533', acc='#2F6FDB'),
+ 'mystic': dict(bg='#2A1F45', ink='#F6E7B8', acc='#B8325E'),
+ 'cafe':   dict(bg='#EADFCB', ink='#3A2A1A', acc='#8A5A35'),
+ 'coral':  dict(bg='#FF7F6B', ink='#2A1414', acc='#FFE27A'),
+ 'moss':   dict(bg='#4F6B3A', ink='#F4F1E8', acc='#DCE8B5'),
+ 'cream':  dict(bg='#F6EEDF', ink='#2E2A22', acc='#C2416B'),
+ 'sky':    dict(bg='#CFE3F5', ink='#162A40', acc='#2F6FDB'),
+})
