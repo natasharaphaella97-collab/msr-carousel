@@ -108,15 +108,15 @@ def teralis():
     b += _t(x + w + 30, y + 60, "8 jeruji", 34, Y, "start") + _t(x + w + 30, y + 104, "jarak ±11 cm", 34, Y, "start")
     return _svg(h + 110, b)
 
-def bordes_lembar():
+def bordes_lembar(L=90):
     x, y, W2, H2 = 110, 40, 640, 330  # 244 × 122 cm -> skala
     b = f'<rect x="{x}" y="{y}" width="{W2}" height="{H2}" {S}/>'
     pw = W2 * 25 / 244
     for i in range(1, 9):
-        b += f'<line x1="{x+i*pw}" y1="{y}" x2="{x+i*pw}" y2="{y+H2*90/122}" stroke="{Y}" stroke-width="4"/>'
-    b += f'<line x1="{x}" y1="{y+H2*90/122}" x2="{x+W2}" y2="{y+H2*90/122}" stroke="{Y}" stroke-width="4"/>'
+        b += f'<line x1="{x+i*pw}" y1="{y}" x2="{x+i*pw}" y2="{y+H2*L/122}" stroke="{Y}" stroke-width="4"/>'
+    b += f'<line x1="{x}" y1="{y+H2*90/122}" x2="{x+W2}" y2="{y+H2*L/122}" stroke="{Y}" stroke-width="4"/>'
     b += _dimh(x, x + W2, y + H2 + 50, "244 cm") + _dimv(x - 30, y, y + H2, "122")
-    b += _t(x + W2 / 2, y + H2 * 90 / 122 / 2 + 14, "9 potong 25 × 90 cm", 38, "#fff")
+    b += _t(x + W2 / 2, y + H2 * L / 122 / 2 + 14, f"9 potong 25 × {L} cm", 38, "#fff")
     return _svg(H2 + 110, b)
 
 def rak():
