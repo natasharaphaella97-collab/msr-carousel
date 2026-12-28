@@ -274,3 +274,37 @@ PALETTE.update({
  'cream':  dict(bg='#F6EEDF', ink='#2E2A22', acc='#C2416B'),
  'sky':    dict(bg='#CFE3F5', ink='#162A40', acc='#2F6FDB'),
 })
+
+# ===== komponen baru posts23 (28 Des): amplop angpao, rapor sekolah =====
+def angpao(title, lines, total, bg, ink, note=None, red='#C8102E', gold='#E8C25A'):
+    """Amplop angpao merah-emas, kartu rincian Rp nyembul dari atas amplop."""
+    def f(h):
+        ls = "".join(f"<div style='display:flex;justify-content:space-between;gap:18px;font-size:36px;padding:10px 0;border-bottom:2px dashed #E3D3B0'><span>{a}</span><span style='font-weight:800;white-space:nowrap'>{b}</span></div>" for a, b in lines)
+        n = f"<div style='font-family:Caveat;font-weight:700;font-size:56px;color:{ink};margin-top:24px;line-height:1.05'>{note}</div>" if note else ''
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.04)}px'><div style='font-weight:900;font-size:68px;line-height:1.05;letter-spacing:-2px;color:{ink}'>{title}</div>"
+                f"<div style='position:relative;margin-top:30px'>"
+                f"<div style='position:relative;z-index:1;margin:0 40px;background:#FFFBF0;color:#2A1A10;padding:30px 36px 150px;box-shadow:0 10px 24px rgba(0,0,0,.2);transform:rotate(-2deg)'>"
+                f"<div style='font-family:Mono;font-size:30px;letter-spacing:3px;color:{red}'>ISI ANGPAO · CONTOH HITUNGAN</div>{ls}</div>"
+                f"<div style='position:relative;z-index:2;margin-top:-130px;background:{red};border:6px solid {gold};border-radius:18px;padding:40px 36px 36px;box-shadow:0 24px 50px rgba(0,0,0,.35);text-align:center'>"
+                f"<div style='position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(135deg,transparent 49%,{gold} 49% 51%,transparent 51%),linear-gradient(225deg,transparent 49%,{gold} 49% 51%,transparent 51%);background-size:50% 100%;background-repeat:no-repeat;background-position:left,right;opacity:.8'></div>"
+                f"<div style='display:inline-flex;width:120px;height:120px;border-radius:50%;border:6px solid {gold};color:{gold};font-family:Anton;font-size:52px;align-items:center;justify-content:center;margin-top:24px'>Rp</div>"
+                f"<div style='font-family:Mono;font-size:32px;color:{gold};margin-top:16px;letter-spacing:2px'>{total[0]}</div>"
+                f"<div style='font-family:Anton;font-size:120px;line-height:1.05;color:#FFF3D6;white-space:nowrap'>{total[1]}</div></div></div>{n}</div>")
+    return f
+
+def report_card(title, student, rows, note, bg, ink, red='#D7263D'):
+    """Rapor sekolah: tabel mata pelajaran + nilai tulisan tangan (merah kalau < 6), catatan wali kelas."""
+    def f(h):
+        rs = "".join(f"<div style='display:flex;align-items:center;gap:16px;border-top:3px solid #2A2118;padding:12px 18px'>"
+                     f"<div style='flex:1;font-weight:700;font-size:36px;line-height:1.15'>{a}</div>"
+                     f"<div style='width:120px;text-align:center;font-family:Caveat;font-weight:700;font-size:78px;line-height:.9;color:{red if float(b) < 6 else '#1F5FBF'};{'border:5px solid '+red+';border-radius:50%' if float(b) < 6 else ''}'>{b}</div></div>" for a, b in rows)
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.04)}px;background:#FBF8EE;color:#2A2118;padding:34px 38px 34px;box-shadow:0 22px 50px rgba(0,0,0,.25);transform:rotate(-1deg);background-image:linear-gradient(90deg,transparent 30px,rgba(215,38,61,.35) 30px 33px,transparent 33px)'>"
+                f"<div style='font-family:Mono;font-size:30px;letter-spacing:3px;text-align:center'>LAPORAN HASIL BELAJAR</div>"
+                f"<div style='font-family:Serif;font-size:66px;text-align:center;line-height:1.05;margin-top:6px'>{title}</div>"
+                f"<div style='font-family:MonoR;font-size:30px;margin:14px 0 16px'>Nama: {student}</div>"
+                f"<div style='border:3px solid #2A2118;border-top:none'>{rs}</div>"
+                f"<div style='font-family:MonoR;font-size:28px;margin-top:20px'>Catatan wali kelas:</div>"
+                f"<div style='font-family:Caveat;font-weight:700;font-size:60px;line-height:1.02;color:{red};transform:rotate(-2deg)'>{note}</div></div>")
+    return f
