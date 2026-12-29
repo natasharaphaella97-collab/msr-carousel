@@ -49,3 +49,5 @@ ARAHAN NANA 7 Des 2026 (2): "bbrapa boleh foto di kasih biru2, di mix" + "yg fot
 - unsplash_1527456272 (telapak tangan diplester, latar gelap, portrait), unsplash_1764069138714 (Dotonbori Osaka malam, portrait), unsplash_1569508926450 (tangan lansia hitam-putih, portrait), unsplash_1709455645966 (ambulans Tokyo 東京消防庁 di Shinjuku malam, landscape): Unsplash gratis, 25 Des 2026. gen27.py: helper logat() BUKU vs OSAKA, telepon() mock panggilan 119.
 
 - unsplash_1731939096442 (barang besar + sepeda ditaruh di depan gedung Jepang, landscape, bagus buat stack tint) & unsplash_1758465695348 (siluet pesepeda lewat depan konbini malam, landscape, ada papan toko kecil → pakai sebagai bg kanji tipis): Unsplash gratis, 28 Des 2026. gen30.py: helper langkah() alur 4 langkah, stiker() mock 粗大ごみ処理券.
+
+- unsplash_1793701497742-66259b9fe6cf (restoran oden/izakaya Osaka, langit pink senja, landscape, banyak ruang kosong di atas buat teks sticker): Unsplash gratis, 29 Des 2026. gen31.py: helper kartu() FLASHCARD depan (ditanya) / belakang (kamu jawab), tangga() TANGGA LEVEL 1–4.
