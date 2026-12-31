@@ -5,8 +5,12 @@ import sys, os, runpy, base64
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from playwright.sync_api import sync_playwright
+if os.environ.get('COVER')=='photo':
+    import helpers3
+    helpers3.polaroid_cover = helpers3.photo_cover
+    helpers3.price_tag_cover = helpers3.photo_cover_tag
 spec = runpy.run_path(sys.argv[1])
-OUT = spec['OUT']; os.makedirs(OUT, exist_ok=True)
+OUT = spec['OUT'] + os.environ.get('OUTSUF',''); os.makedirs(OUT, exist_ok=True)
 def font(name, file):
     b = base64.b64encode(open(os.path.join(HERE, 'fonts', file), 'rb').read()).decode()
     return f"@font-face{{font-family:'{name}';src:url(data:font/ttf;base64,{b})}}"

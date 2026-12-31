@@ -308,3 +308,18 @@ def report_card(title, student, rows, note, bg, ink, red='#D7263D'):
                 f"<div style='font-family:MonoR;font-size:28px;margin-top:20px'>Catatan wali kelas:</div>"
                 f"<div style='font-family:Caveat;font-weight:700;font-size:60px;line-height:1.02;color:{red};transform:rotate(-2deg)'>{note}</div></div>")
     return f
+
+# ===== 31 Des: cover foto besar full-bleed (engine3 polaroid hari-1 jeblok 94–127) =====
+def photo_cover(photo, bg, ink, kicker, headline, big, bigc, note=None, pos='50% 50%', tape=None, tilt=None, size='cover'):
+    """Cover: foto kuku full layar + gradasi gelap atas, kicker, headline sans 900 putih, angka Rp raksasa."""
+    def f(h):
+        n = (f"<div style='font-family:Caveat;font-weight:700;font-size:64px;color:#fff;margin-top:14px;text-shadow:0 3px 12px rgba(0,0,0,.6)'>{note}</div>") if note else ''
+        return (f"<div style=\"position:absolute;inset:0;background:{bg} url('{uri(photo)}') {pos}/{size} no-repeat\"></div>"
+                f"<div style='position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 42%,rgba(0,0,0,0) 68%)'></div>"
+                f"<div style='{PAD};top:{int(h*.06)}px'>"
+                f"<div style='display:inline-block;background:{bigc};color:#111;font-family:Mono;font-size:32px;letter-spacing:2px;padding:6px 16px'>{kicker}</div>"
+                f"<div style='font-weight:900;font-size:96px;line-height:1.02;letter-spacing:-3px;color:#fff;margin-top:24px;text-shadow:0 4px 18px rgba(0,0,0,.5)'>{headline}</div>"
+                f"<div style='font-family:Anton;font-size:210px;line-height:1;color:{bigc};margin-top:18px;white-space:nowrap;text-shadow:0 6px 24px rgba(0,0,0,.45)'>{big}</div>{n}</div>")
+    return f
+def photo_cover_tag(photo, bg, ink, kicker, headline, tag_text, tag_sub, pos='50% 50%', tagc=None):
+    return photo_cover(photo, bg, ink, kicker, headline, tag_text, '#FFD23F', tag_sub, pos=pos, size='170% auto')
