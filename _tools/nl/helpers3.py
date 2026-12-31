@@ -312,6 +312,7 @@ def report_card(title, student, rows, note, bg, ink, red='#D7263D'):
 # ===== 31 Des: cover foto besar full-bleed (engine3 polaroid hari-1 jeblok 94–127) =====
 def photo_cover(photo, bg, ink, kicker, headline, big, bigc, note=None, pos='50% 50%', tape=None, tilt=None, size='cover'):
     """Cover: foto kuku full layar + gradasi gelap atas, kicker, headline sans 900 putih, angka Rp raksasa."""
+    bigc = '#FFE14D'  # selalu kuning terang: aksen palet gelap nggak kebaca di atas foto
     def f(h):
         n = (f"<div style='font-family:Caveat;font-weight:700;font-size:64px;color:#fff;margin-top:14px;text-shadow:0 3px 12px rgba(0,0,0,.6)'>{note}</div>") if note else ''
         return (f"<div style=\"position:absolute;inset:0;background:{bg} url('{uri(photo)}') {pos}/{size} no-repeat\"></div>"
