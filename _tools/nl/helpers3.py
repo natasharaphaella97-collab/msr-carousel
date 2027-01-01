@@ -324,3 +324,34 @@ def photo_cover(photo, bg, ink, kicker, headline, big, bigc, note=None, pos='50%
     return f
 def photo_cover_tag(photo, bg, ink, kicker, headline, tag_text, tag_sub, pos='50% 50%', tagc=None):
     return photo_cover(photo, bg, ink, kicker, headline, tag_text, '#FFD23F', tag_sub, pos=pos, size='170% auto')
+
+# ===== komponen baru posts24 (1 Jan): tiket boarding pass, kartu stempel =====
+def ticket(title, fields, big, bg, ink, acc='#E84A7F', head='TIKET · CONTOH HITUNGAN'):
+    """Tiket/boarding pass: header warna, kolom info, sobekan bergerigi, angka besar di potongan tiket."""
+    def f(h):
+        fs = "".join(f"<div style='padding:14px 0;border-bottom:2px dashed #d9cbbd'><div style='font-family:MonoR;font-size:28px;color:#8a7a6a;letter-spacing:2px'>{a}</div><div style='font-weight:800;font-size:44px;line-height:1.1'>{b}</div></div>" for a, b in fields)
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.04)}px'><div style='font-weight:900;font-size:68px;line-height:1.05;letter-spacing:-2px;color:{ink}'>{title}</div>"
+                f"<div style='margin-top:28px;background:#FFFBF4;color:#2A2118;border-radius:26px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.25);transform:rotate(-1.5deg)'>"
+                f"<div style='background:{acc};color:#fff;font-family:Mono;font-size:30px;letter-spacing:3px;padding:18px 32px'>{head}</div>"
+                f"<div style='padding:8px 32px 20px'>{fs}</div>"
+                f"<div style='height:0;border-top:6px dotted {acc};margin:0 18px'></div>"
+                f"<div style='padding:20px 32px 28px;display:flex;align-items:baseline;gap:18px'><div style='font-family:MonoR;font-size:30px'>{big[0]}</div><div style='font-family:Anton;font-size:120px;line-height:1;color:{acc};white-space:nowrap'>{big[1]}</div></div>"
+                f"</div></div>")
+    return f
+
+def stamp_card(title, filled, total, caption, lines, bg, ink, acc='#C2416B', card='#FFF6EC'):
+    """Kartu stempel/member: grid lingkaran, sebagian dicap, + keterangan."""
+    def f(h):
+        cols = 6 if total <= 12 else 10
+        sz = 112 if cols == 6 else 70
+        dots = "".join(f"<div style='width:{sz}px;height:{sz}px;border-radius:50%;border:4px {'solid' if i < filled else 'dashed'} {acc};background:{acc if i < filled else 'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:{int(sz*.42)}px'>{'✓' if i < filled else ''}</div>" for i in range(total))
+        ls = "".join(f"<div style='font-size:38px;line-height:1.3;margin-top:10px'>{l}</div>" for l in lines)
+        return (f"<div style='position:absolute;inset:0;background:{bg};{GRAIN}'></div>"
+                f"<div style='{PAD};top:{int(h*.04)}px'><div style='font-weight:900;font-size:68px;line-height:1.05;letter-spacing:-2px;color:{ink}'>{title}</div>"
+                f"<div style='margin-top:28px;background:{card};color:#2A2118;border-radius:28px;padding:32px;box-shadow:0 22px 50px rgba(0,0,0,.22);transform:rotate(1deg)'>"
+                f"<div style='font-family:Mono;font-size:30px;letter-spacing:3px;color:{acc}'>KARTU KLIEN LAMA</div>"
+                f"<div style='display:grid;grid-template-columns:repeat({cols},{sz}px);gap:14px;margin:22px 0'>{dots}</div>"
+                f"<div style='font-family:Caveat;font-weight:700;font-size:62px;color:{acc};line-height:1'>{caption}</div></div>"
+                f"<div style='color:{ink};margin-top:26px'>{ls}</div></div>")
+    return f
