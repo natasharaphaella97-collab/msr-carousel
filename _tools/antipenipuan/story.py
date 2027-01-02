@@ -7,18 +7,20 @@ H = pathlib.Path(__file__).parent
 acc, foto, out = sys.argv[1:4]
 F = "font-family:Poppins,Inter,sans-serif"
 def photo(dark):
+    # Nana 2 Jan 2027: tanpa lapisan merah/biru semi transparan di tengah. Cuma bayangan hitam tipis di atas & bawah.
     return (f'<div style="position:absolute;inset:0;background:url(file://{foto}) center/cover"></div>'
-            f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba({dark},.15) 0%,rgba({dark},.05) 40%,rgba({dark},.55) 62%,rgba({dark},.92) 100%)"></div>')
+            '<div style="position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0))"></div>'
+            '<div style="position:absolute;left:0;right:0;top:1490px;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6) 40%,rgba(0,0,0,.7))"></div>')
 if acc == "srj":
-    body = (photo("40,4,10") + f'<div style="position:absolute;left:215px;top:290px;width:865px;height:192px;background:url(file://{H}/srj-top.png);clip-path:inset(6px 0 5px 0 round 92px 0 0 92px)"></div>'
-            f'<img src="file://{H}/srj-bottom.png" style="position:absolute;left:0;top:1250px">'
-            f'<div style="position:absolute;left:0;right:0;top:1512px;text-align:center;{F};font-weight:700;font-size:38px;color:#fff">Raya Kali Rungkut No. 20, Surabaya</div>')
+    body = (photo("40,4,10") + f'<img src="file://{H}/srj-top-clean.png" style="position:absolute;right:0;top:296px">'
+            f'<img src="file://{H}/srj-bottom-clean.png" style="position:absolute;left:0;top:1250px">'
+            f'<div style="position:absolute;left:0;right:0;top:1512px;text-align:center;{F};font-weight:700;font-size:38px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)">Raya Kali Rungkut No. 20, Surabaya</div>')
 elif acc == "ba":
-    body = (photo("8,18,48") + f'<img src="file://{H}/ba-logo.png" style="position:absolute;left:60px;top:300px">'
+    body = (photo("8,18,48") + f'<img src="file://{H}/ba-logo-clean.png" style="position:absolute;left:62px;top:302px;width:203px">'
             f'<div style="position:absolute;left:294px;top:270px;{F};font-weight:800;font-size:64px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.5)">TOKO BESI</div>'
             f'<div style="position:absolute;left:290px;top:336px;{F};font-weight:900;font-size:132px;line-height:.98;color:#F5C518;letter-spacing:-2px;text-shadow:0 4px 14px rgba(0,0,0,.55)">BINTANG<br>ABADI</div>'
-            f'<img src="file://{H}/ba-bottom.png" style="position:absolute;left:0;top:1250px">'
-            f'<div style="position:absolute;left:0;right:0;top:1512px;text-align:center;{F};font-weight:700;font-size:38px;color:#fff">Raya Taman No. 33, Sidoarjo</div>')
+            f'<img src="file://{H}/ba-bottom-clean.png" style="position:absolute;left:0;top:1250px">'
+            f'<div style="position:absolute;left:0;right:0;top:1512px;text-align:center;{F};font-weight:700;font-size:38px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)">Raya Taman No. 33, Sidoarjo</div>')
 else:  # Abadi Jaya 89: gaya kuning + petir (sesuai carousel AJ)
     N = "#0a1f4d"
     body = ('<div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 35%,#FFE66B 0,#FFD200 45%,#FFC400 100%)"></div>'
@@ -39,3 +41,9 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})
     pg.goto(f"file://{f}"); pg.wait_for_timeout(500); pg.screenshot(path=out, type="jpeg", quality=92); b.close()
 f.unlink()
+# Versi video diam (tanpa gerak) biar IG/FB nggak bikin efek zoom yang getar: <out>.mp4
+if "--mp4" in sys.argv:
+    import subprocess
+    subprocess.run(["ffmpeg","-v","error","-y","-loop","1","-framerate","30","-i",out,"-f","lavfi","-i","anullsrc=r=44100:cl=stereo",
+                    "-t","6","-c:v","libx264","-preset","veryfast","-crf","16","-tune","stillimage","-pix_fmt","yuv420p",
+                    "-c:a","aac","-b:a","64k","-shortest","-movflags","+faststart",out.rsplit(".",1)[0]+".mp4"],check=True)
